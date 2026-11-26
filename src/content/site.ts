@@ -35,11 +35,10 @@ export const site = {
   whatsapp: "5491100000000",
   whatsappMessage: "Hola Aleo, vi tu portfolio y quiero saber más sobre la edición de videos.",
   email: "", // TODO
-  // TODO: completar cuando estén reservadas (https://instagram.com/aleo.edits,
-  // https://www.tiktok.com/@aleo.edits, https://www.youtube.com/@aleo.edits). Vacías no se muestran.
-  instagram: "",
-  tiktok: "",
-  youtube: "",
+  // En YouTube el identificador es @aleo_edits (aleo.edits estaba tomado). Vacías no se muestran.
+  instagram: "https://www.instagram.com/aleo.edits/",
+  tiktok: "https://www.tiktok.com/@aleo.edits",
+  youtube: "https://www.youtube.com/@aleo_edits",
 };
 
 export const hero = {
