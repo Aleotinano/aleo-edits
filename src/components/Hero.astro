@@ -1,0 +1,49 @@
+---
+import Icon from "./Icon.astro";
+import VideoCard from "./VideoCard.astro";
+import { hero, isDev, isReady, pricing, results } from "../content/site";
+import { whatsappUrl } from "../lib/whatsapp";
+
+// El showreel es el protagonista. Sin él, en producción el inicio queda en una columna; en
+// desarrollo se ve su lugar marcado como "Falta".
+const reel = hero.showreel;
+const showReel = isReady(reel) || isDev;
+
+// La prueba al lado: el caso real de Resultados.
+const caseValue = results.metrics[0]?.value ?? "";
+---
+
+<section id="inicio" class="overflow-hidden border-b border-line">
+  <div class:list={["container-page grid items-center gap-10 pt-12 pb-16 lg:gap-16 lg:py-20", showReel && "lg:grid-cols-[minmax(0,1fr)_auto]"]}>
+    <div>
+      <p class="eyebrow">{hero.eyebrow}</p>
+      <h1 class="mt-5 text-[2.6rem] leading-[0.95] font-extrabold tracking-[-0.035em] text-balance uppercase sm:text-6xl 2xl:text-7xl">
+        {hero.title} <span class="highlight">{hero.highlight}</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg text-ink-700 text-pretty sm:text-xl">{hero.lead}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="#trabajos" class="btn-dark px-6 py-3.5"><Icon name="play" class="size-4" /> {hero.ctaWork}</a>
+        <a href={whatsappUrl()} class="btn-primary px-6 py-3.5" target="_blank" rel="noopener">
+          <Icon name="whatsapp" /> {hero.cta}
+        </a>
+      </div>
+      <p class="mt-4 font-mono text-xs font-bold tracking-wide text-ink-700 uppercase">
+        Primer video de prueba gratis{pricing.from && ` · Desde ${pricing.from} ${pricing.unit}`}
+      </p>
+      {caseValue && (
+        <a href="#resultados" class="mt-8 flex max-w-md items-center gap-4 rounded-xl border border-line-field bg-surface-800 p-3 pr-4 transition-colors hover:border-line-strong">
+          <svg viewBox="0 0 60 28" class="h-10 w-20 shrink-0" aria-hidden="true">
+            <path d="M0 27h20l4-3 3 2 4-9 3 1 4-6 4-12 4 9 3 8h9" fill="none" class="stroke-brand-500" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+          </svg>
+          <span class="text-sm leading-snug"><strong class="font-medium">{caseValue} {results.metrics[0].label} de una cuenta nueva.</strong> <span class="text-ink-700">Ver el caso</span></span>
+        </a>
+      )}
+    </div>
+
+    {showReel && (
+      <div class="mx-auto w-[70%] max-w-xs sm:w-1/2 lg:w-80 xl:w-96">
+        <VideoCard item={reel} class="rounded-2xl border-2 border-ink-950 shadow-[8px_8px_0_var(--color-ink-950)]" missing={!isReady(reel)} />
+      </div>
+    )}
+  </div>
+</section>

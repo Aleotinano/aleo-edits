@@ -1,0 +1,79 @@
+---
+import VideoCard from "./VideoCard.astro";
+import { isDev, isReady, work, type Tag } from "../content/site";
+
+// En producción solo los trabajos con video; en desarrollo también los que faltan, marcados.
+const items = work.filter((w) => isReady(w) || isDev);
+// Los filtros salen de las etiquetas que usan los trabajos visibles, en un orden fijo.
+const ORDER: Tag[] = ["Clientes", "Tipografía", "Cámara", "Subtítulos", "Motion"];
+const tags = ORDER.filter((t) => items.some((w) => w.tags?.includes(t)));
+---
+
+<!-- Trabajos: grilla de videos con filtros por técnica. Sin JS se ven todos y los filtros no aparecen. -->
+{items.length > 0 && (
+  <section id="trabajos" class="scroll-mt-16 border-b border-line py-20">
+    <div class="container-page">
+      <p class="eyebrow">Trabajos</p>
+      <h2 class="section-title mt-3">Lo que <span class="highlight">edito</span></h2>
+      <p class="section-lead">Tocá un video para verlo con sonido. Filtrá por lo que buscás para tus videos.</p>
+
+      {tags.length > 1 && (
+        <div class="mt-8 hidden flex-wrap gap-2" role="group" aria-label="Filtrar trabajos" data-work-filters>
+          <button type="button" class="work-chip" aria-pressed="true" data-filter="">Todos</button>
+          {tags.map((t) => (
+            <button type="button" class="work-chip" aria-pressed="false" data-filter={t}>{t}</button>
+          ))}
+        </div>
+      )}
+
+      <ul class="mt-8 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 lg:grid-cols-4">
+        {items.map((item, i) => (
+          <li data-tags={(item.tags ?? []).join("|")}>
+            <VideoCard item={item} tone={i} missing={!isReady(item)} />
+            {(item.client || item.text) && (
+              <div class="mt-3">
+                {item.client && <p class="font-mono text-xs font-bold tracking-wide text-ink-700 uppercase">{item.client}</p>}
+                {item.text && <p class="mt-1 text-sm text-ink-700">{item.text}</p>}
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .work-chip {
+    cursor: pointer;
+    border: 2px solid var(--color-ink-950);
+    border-radius: 9999px;
+    padding: 0.375rem 0.875rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 150ms;
+  }
+  .work-chip:hover {
+    background: var(--color-hover);
+  }
+  .work-chip[aria-pressed="true"] {
+    background: var(--color-ink-950);
+    color: var(--color-surface-900);
+  }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-work-filters]");
+  if (bar) {
+    bar.classList.replace("hidden", "flex");
+    const chips = [...bar.querySelectorAll<HTMLButtonElement>("[data-filter]")];
+    const cards = document.querySelectorAll<HTMLElement>("#trabajos li[data-tags]");
+    chips.forEach((chip) =>
+      chip.addEventListener("click", () => {
+        const tag = chip.dataset.filter ?? "";
+        chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+        cards.forEach((card) => (card.hidden = tag !== "" && !card.dataset.tags!.split("|").includes(tag)));
+      }),
+    );
+  }
+</script>
