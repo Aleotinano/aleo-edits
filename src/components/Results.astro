@@ -70,7 +70,7 @@ const k = (v: number) => `${Math.round(v / 1000)} mil`;
               </g>
             ))}
             {layers.map((l, i) => <path d={l.d} class={LAYER_CLASS[i]} />)}
-            <path d={line} fill="none" class="stroke-brand-500" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+            <path d={line} fill="none" class="stroke-brand-400" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
             <line x1={x(peak)} x2={x(peak)} y1={y(max) - 4} y2={y(0)} stroke="currentColor" stroke-width="2" />
             <path d={`M${x(peak) - 7} ${y(max) - 22}h14v8l-7 6l-7 -6z`} fill="currentColor" />
             <text x={x(peak) + 14} y={y(max) + 6} class="fill-surface-900 font-mono text-[15px] font-bold">{k(max)} el {day(peak)}</text>

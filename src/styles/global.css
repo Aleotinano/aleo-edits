@@ -1,23 +1,26 @@
 @import "tailwindcss";
-@import "@fontsource/poppins/400.css";
-@import "@fontsource/poppins/500.css";
-@import "@fontsource/poppins/800.css";
-@import "@fontsource/jetbrains-mono/700.css";
+@import "@fontsource/geist/400.css";
+@import "@fontsource/geist/500.css";
+@import "@fontsource/geist/800.css";
+@import "@fontsource/geist-mono/500.css";
+@import "@fontsource/geist-mono/700.css";
 
-/* La paleta y las letras del manual de marca de Bruto Studio (docs/brand/manual-de-marca.html
-   en el repo de la app): crema de fondo, tinta para el texto y un solo naranja, el del clip del
-   logo. Poppins para todo lo que se lee; JetBrains Mono para etiquetas, timecodes y números. */
+/* La identidad de Aleo Edits (docs/MARCA.md): crema de fondo, tinta para el texto y un solo
+   azul, el de la pista del medio del logo. Geist para todo lo que se lee; Geist Mono para
+   etiquetas, timecodes y números. */
 @theme {
-  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Consolas, monospace;
 
-  --color-brand-50: #fef3ee;
-  --color-brand-100: #fde4da;
-  --color-brand-200: #fac9b6;
-  --color-brand-400: #f69c7e;
-  --color-brand-500: #f4845f;
-  --color-brand-600: #d9663f;
-  --color-brand-700: #b24e2c;
+  /* El azul: 500 para superficies y gráficos (con letra blanca encima); 600 para texto y links
+     sobre crema (500 sobre crema no llega al contraste de texto chico); 400 sobre tinta. */
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #dce4ff;
+  --color-brand-200: #b9c8ff;
+  --color-brand-400: #5a7dff;
+  --color-brand-500: #2f5bff;
+  --color-brand-600: #2448d6;
+  --color-brand-700: #1c38a8;
 
   --color-surface-900: #f2efea;
   --color-surface-800: #ffffff;
@@ -25,16 +28,16 @@
   --color-surface-600: #ddd8d1;
   --color-surface-500: #cbc5bd;
 
-  --color-ink-950: #231f20;
-  --color-ink-700: #4e4a47;
-  --color-ink-500: #6b6662;
-  --color-ink-300: #a8a39e;
+  --color-ink-950: #161616;
+  --color-ink-700: #484644;
+  --color-ink-500: #696662;
+  --color-ink-300: #a8a5a0;
 
-  --color-line-subtle: rgb(35 31 32 / 0.07);
-  --color-line: rgb(35 31 32 / 0.12);
-  --color-line-field: rgb(35 31 32 / 0.18);
-  --color-line-strong: rgb(35 31 32 / 0.28);
-  --color-hover: rgb(35 31 32 / 0.05);
+  --color-line-subtle: rgb(22 22 22 / 0.07);
+  --color-line: rgb(22 22 22 / 0.12);
+  --color-line-field: rgb(22 22 22 / 0.18);
+  --color-line-strong: rgb(22 22 22 / 0.28);
+  --color-hover: rgb(22 22 22 / 0.05);
 
   --color-player: #0f0f0f;
   --color-whatsapp: #25d366;
@@ -130,9 +133,9 @@
   @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-medium transition-colors;
 }
 
-/* El botón principal es naranja con letra de tinta (blanco sobre naranja no se lee). */
+/* El botón principal es azul con letra blanca (tinta sobre azul no se lee). */
 @utility btn-primary {
-  @apply btn border-2 border-ink-950 bg-brand-500 text-ink-950 hover:bg-brand-400;
+  @apply btn border-2 border-ink-950 bg-brand-500 text-white hover:bg-brand-600;
 }
 
 @utility btn-dark {
@@ -143,7 +146,7 @@
   @apply btn border border-line-field bg-surface-800 hover:border-line-strong hover:bg-hover;
 }
 
-/* Etiqueta de sección: mono en mayúsculas, con un clip naranja adelante, como en el manual. */
+/* Etiqueta de sección: mono en mayúsculas, con un clip azul adelante (la pista del medio del logo). */
 @utility eyebrow {
   @apply inline-flex items-center gap-2 font-mono text-xs font-bold tracking-wider text-ink-700 uppercase;
   &::before {
@@ -160,9 +163,9 @@
   @apply mt-5 max-w-2xl text-lg text-ink-700 text-pretty sm:text-xl;
 }
 
-/* La palabra destacada de un título: un bloque naranja detrás. Cubre solo la altura de las
+/* La palabra destacada de un título: un bloque azul detrás, con la letra en crema. Cubre solo la altura de las
    mayúsculas (no toda la caja de la letra), así no pisa la línea de arriba con interlineado justo. */
 @utility highlight {
-  @apply px-[0.12em] text-ink-950 [box-decoration-break:clone];
+  @apply px-[0.12em] text-surface-900 [box-decoration-break:clone];
   background-image: linear-gradient(transparent 16%, var(--color-brand-500) 16% 86%, transparent 86%);
 }

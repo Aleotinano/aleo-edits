@@ -30,7 +30,7 @@ export const site = {
   name: "Aleo Edits",
   handle: "aleo.edits",
   url: "https://aleoedits.com", // TODO: el dominio, o la URL de Vercel mientras tanto
-  description: "Editor de video corto. Edito TikToks, Reels y Shorts con gancho, ritmo, subtítulos y motion graphics.",
+  description: "Editor de video corto. Edito TikToks, Reels y Shorts para marcas y personas que quieren hacer crecer sus cuentas, con foco en la retención.",
   // TODO: número real, con código de país y sin signos (54 9 11 …).
   whatsapp: "5491100000000",
   whatsappMessage: "Hola Aleo, vi tu portfolio y quiero saber más sobre la edición de videos.",
@@ -43,9 +43,10 @@ export const site = {
 
 export const hero = {
   eyebrow: "Editor de video corto · TikTok · Reels · Shorts",
-  title: "Mandame el bruto.",
-  highlight: "Yo lo hago pegar.",
-  lead: "Edito videos cortos con gancho, ritmo y subtítulos que se leen. Mirá el reel y los trabajos, y si te gusta, te edito uno de prueba gratis.",
+  // Sin eslogan (docs/MARCA.md, voz): dice qué hago y para quién.
+  title: "Edito videos cortos para",
+  highlight: "cuentas que quieren crecer.",
+  lead: "El algoritmo elige quién ve tu video; mi trabajo es que esa gente se quede a verlo. Mirá los trabajos y, si te gusta, te edito uno de prueba gratis.",
   cta: "Escribime por WhatsApp",
   ctaWork: "Ver trabajos",
   // El showreel: lo mejor de todo en 30 a 45 s, vertical 9:16. TODO: mp4 + poster en public/videos/.
@@ -110,13 +111,13 @@ export const results = {
 export const beforeAfter: { title: string; before: WorkItem; after: WorkItem }[] = [];
 
 // Sobre mí. Foto cuadrada en public/ (.webp, 600 px); sin foto se ve la inicial.
-// TODO: la foto y revisar el texto (armado con lo que sé, sin inventar datos).
 export const about = {
   name: "Aleo",
   role: "Editor de video corto",
-  photo: "",
+  photo: "/aleo.webp",
   paragraphs: [
-    "Soy Aleo y edito videos cortos para TikTok, Reels y Shorts. Edito en Premiere y animo en After Effects: el gancho, el ritmo, los subtítulos y los gráficos.",
+    "Soy Aleo y edito videos cortos para TikTok, Reels y Shorts. Edito en Premiere y animo en After Effects: los cortes, el gancho, los subtítulos y los gráficos.",
+    "Edito para la retención: que la gente que llega desde el Para ti se quede hasta el final. Y me gusta combinar la edición con la programación: automatizo lo repetitivo para que el tiempo vaya a lo que se ve.",
     "Trabajás directo conmigo: el que te responde es el que edita tu video.",
   ],
 };

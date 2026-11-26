@@ -1,0 +1,125 @@
+# Aleo Edits — manual de marca
+
+Marca personal de Aleo, editor de video corto. Definida el 2026-11-26, cuando dejó la agencia
+(Bruto Studio). Este archivo es la fuente: la web (`src/styles/global.css`, `src/components/Logo.astro`,
+`src/content/site.ts`), los posts, las historias y los videos salen de acá.
+
+Estado de cada parte: **decidido** · **propuesta** (armada, falta que Aleo la confirme) · **a decidir**.
+
+---
+
+## 1. Posicionamiento — decidido
+
+- **Para quién:** marcas y personas activas en redes que quieren hacer crecer sus cuentas y mejorar
+  su contenido. Abierto también a creadores y canales de entretenimiento.
+- **Qué hago:** edito videos cortos (TikTok, Reels, Shorts) en Premiere, con motion en After Effects.
+- **Qué me diferencia:**
+  1. **Edito para la retención.** El algoritmo elige quién ve el video (Para ti); mi trabajo es que
+     esa gente se quede. Para una marca, eso es llegar a gente de nicho a la que le interesa lo que
+     vende.
+  2. **Resultados medibles:** el caso de 222 mil visitas en el primer mes en dos cuentas nuevas.
+  3. **Edición + programación:** automatizo lo repetitivo para que el tiempo vaya a la calidad y al
+     motion.
+  4. **Trato directo:** el que te responde es el que edita tu video.
+
+## 2. Voz — decidido
+
+- Primera persona, español rioplatense (vos), directo y natural.
+- **Sin eslóganes ni juegos de palabras.** Los títulos dicen qué hago y para quién. ("Mandame el
+  bruto. Yo lo hago pegar." quedó afuera: era de la agencia y es un eslogan.)
+- Nada inventado: solo números, clientes y videos reales.
+- Ejemplos: "Edito videos cortos para cuentas que quieren crecer." · "El primer video es de prueba." ·
+  "Escribime."
+
+## 3. Paleta — decidido
+
+| Rol | Hex | Uso |
+|---|---|---|
+| Crema (fondo) | `#F2EFEA` | Fondo de la web, posts, carrusel |
+| Tinta (texto) | `#161616` | Texto, ícono, fondos oscuros (cierre, destacados) |
+| Azul (acento) | `#2F5BFF` | Un solo acento: la pista del medio del logo, botones, palabra destacada, gráficos |
+
+Reglas:
+- **Un acento por pieza.** El azul marca lo importante; no se usa para decorar.
+- Sobre azul, la letra va **blanca o crema**, nunca tinta (no se lee).
+- Texto chico en azul sobre crema: el tono más oscuro `#2448D6` (el `#2F5BFF` no llega al contraste
+  de texto chico). Sobre tinta, el azul claro `#5A7DFF`.
+- Escala del azul en la web: 50 `#EEF2FF` · 100 `#DCE4FF` · 200 `#B9C8FF` · 400 `#5A7DFF` ·
+  500 `#2F5BFF` · 600 `#2448D6` · 700 `#1C38A8`.
+- Grises (de la tinta): 700 `#484644` · 500 `#696662` · 300 `#A8A5A0`.
+
+## 4. Tipografía — decidido
+
+- **Geist** para todo lo que se lee. Títulos en 800 (ExtraBold), textos en 400 y 500.
+- **Geist Mono** para etiquetas (en mayúsculas, con espaciado), timecodes y números.
+- Las dos son gratis (Google Fonts / Fontsource; en la web, `@fontsource/geist` y
+  `@fontsource/geist-mono`).
+- Los **subtítulos de los videos** no son de la marca: dependen del estilo de cada cliente.
+
+## 5. Logo — decidido
+
+- **Ícono:** tres pistas de línea de tiempo escalonadas, como V1/V2/V3 de Premiere; la del medio,
+  azul. (Viene del ícono de Bruto: la idea es de Aleo, Bruto no salió al público y el azul y el
+  nombre lo hacen otra marca.)
+- **Logo completo:** el ícono y **"aleo.edits"** al lado, en Geist 800, minúscula.
+- Versiones:
+  - Sobre crema: pistas tinta + azul, palabra tinta.
+  - Sobre tinta: pistas crema + azul, palabra crema.
+  - Ícono solo (favicon, destacados, avatar de apps): cuadrado redondeado tinta con las pistas crema
+    + azul (`public/favicon.svg`).
+- Animación (web y cierre de videos): las pistas entran desde la izquierda, una tras otra.
+- No se usa: el clip en la "i", la tira con cabezal debajo de la palabra (versiones descartadas).
+- **Sin marca de agua** en los videos.
+
+## 6. Aplicaciones
+
+### Foto de perfil — decidido
+La foto de frente con fondo azul degradado y remera negra (`public/aleo.webp`, 600 px). En las redes,
+recortada en círculo desde el pelo hasta el cuello de la remera. Pendiente opcional: una versión con
+la cabeza derecha y mirada a cámara.
+
+### Post y carrusel de Instagram (1080 × 1350) — decidido
+- Fondo crema; título en Geist 800, tinta, con **la palabra clave en azul**.
+- Arriba, etiqueta en Geist Mono mayúscula ("CASO REAL", "ANTES / DESPUÉS").
+- Abajo a la izquierda, el ícono chico + @aleo.edits; abajo a la derecha, el número de placa ("2/6").
+- Márgenes de 80 px.
+- La última placa: fondo tinta, el logo y "Escribime".
+
+### Destacados de historias — decidido (contenido: propuesta)
+Círculo tinta con un ícono de línea en crema; **Resultados va en azul** (lo que más vende).
+Orden: **Qué incluye · Resultados · Cómo trabajo · Precios** (Precios, cuando estén definidos).
+
+Las historias son **placas visuales** (no alguien hablando), con la plantilla del post:
+
+- **Qué incluye** (en lugar de "Trabajos"): portada "Qué incluye cada video" → Cortes → Gancho →
+  Subtítulos y animaciones → Todas las redes + "El primero es de prueba" / Escribime, con link al
+  video "Qué incluye cada video".
+- **Resultados** (propuesta): "De cero a 222 mil visitas en su primer mes" → captura de TikTok
+  (153 mil, 92 % Para ti) → captura de YouTube Shorts (69 mil; un Short de 42.500) → qué hice
+  (cortes, gancho, subtítulos, publicar en todas las redes) → "¿Querés esto para tu cuenta?
+  Escribime". En las capturas se tapa el nombre y la foto de la cuenta.
+- **Cómo trabajo** (propuesta): Me escribís por WhatsApp → Video de prueba gratis → Material por
+  Drive → Entrega con fecha y cambios hasta que quede bien → Escribime.
+- **Precios:** a decidir (objetivo en la web: desde USD 15 por video).
+
+### Cierre de los videos — decidido
+Solo en los videos propios y del portfolio, **nunca en los de clientes**. 1,5 s sobre fondo tinta:
+entran las pistas, aparece "aleo.edits" y abajo "Editor de video · Escribime".
+
+## 7. Qué se muestra y qué no — decidido
+
+- Se muestra solo lo que Aleo editó, con material propio o con permiso: su canal de filosofía,
+  Lean (si da el permiso), el caso de 222 mil como números (sin la marca ni a quien sale).
+- La técnica se demuestra con crudo propio (o recreando un estilo con material propio).
+- **No se publica** material de creadores para los que no trabajó directo (por ejemplo, donde fue uno
+  de un equipo de editores contratado por otro editor, o donde hizo una segunda pasada a videos de
+  otro editor), ni con la cara tapada: la voz o el estilo los delatan y daría a entender una relación
+  directa que no hubo. En privado, a un cliente, sí se puede contar tal cual fue.
+
+## 8. Contenido en curso
+
+**Video "Qué incluye cada video"** (voz en off, el video se edita mientras se explica): toma de
+espalda frente a Premiere → Cortes (ruidos, tomas fallidas, silencios; se ve el corte) → Gancho
+(mejor con guion; la edición lo potencia) → Subtítulos y animaciones (aparecen y cambian de estilo;
+motion, zooms, sonidos) → Todas las redes (TikTok, Reels, Shorts; recomendación: publicar en todas)
+→ "Si querés un video como este, escribime. El primero es de prueba." → cierre de marca.
