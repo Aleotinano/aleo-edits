@@ -65,26 +65,43 @@ export const work: WorkItem[] = [
   { title: "Karma", client: "Filosofía de un Bhikkhu", tags: ["Clientes", "Subtítulos"], text: "Historia narrada con b-roll, voz y subtítulos." },
 ];
 
-// Resultados reales: una cuenta de multicuenta de TikTok, nueva (arrancó de cero), en su primer
-// mes con mis videos: del 28/10 al 22/11/2026, 26 días. Fuente: el CSV "Overview" de TikTok. El 92 %
-// de Para ti es del panel (60 días). No se nombra la marca ni a quien sale en los videos.
+// Resultados reales: dos cuentas nuevas de una multicuenta (las dos arrancaron de cero), una en
+// TikTok y otra en YouTube Shorts, en su primer mes con mis videos. No se nombra la marca ni a quien
+// sale en los videos.
+// - TikTok: del 28/10 al 22/11/2026 (26 días), 153.445 visitas, 3.260 me gusta, 164 compartidos.
+//   Fuente: el CSV "Overview" de TikTok. El 92 % de Para ti es del panel (60 días).
+// - YouTube: primer video el 8/11; 68.544 visitas hasta el 22/11 (68.989 al 25/11), 53 suscriptores,
+//   350 horas de reproducción. El Short más visto, 42.500. Fuente: CSV de YouTube Studio.
+// Total del gráfico (20/10 al 22/11): 222.101 visitas.
 export const results = {
-  eyebrow: "Caso real · TikTok",
-  title: "De cero a 153 mil visitas en su primer mes",
-  lead: "Una cuenta nueva de TikTok, en sus primeras cuatro semanas con videos editados por mí. Sin seguidores al empezar: casi todo el alcance llegó por Para ti.",
+  eyebrow: "Caso real · TikTok y YouTube",
+  title: "De cero a 222 mil visitas en su primer mes",
+  lead: "Dos cuentas nuevas, una en TikTok y otra en YouTube Shorts, en sus primeras semanas con videos editados por mí. Sin seguidores al empezar.",
   metrics: [
-    { value: "153 mil", label: "visitas en el primer mes" },
-    { value: "92 %", label: "de las visitas llegó por Para ti" },
-    { value: "3.260", label: "me gusta" },
-    { value: "164", label: "veces compartido" },
+    { value: "222 mil", label: "visitas en el primer mes" },
+    { value: "153 mil", label: "en TikTok, el 92 % por Para ti" },
+    { value: "69 mil", label: "en YouTube Shorts" },
+    { value: "42 mil", label: "visitas en un solo Short" },
   ],
   chart: {
     start: "2026-10-20",
-    views: [
-      21, 13, 15, 11, 12, 15, 11, 14, 3872, 6631, 1965, 10094, 9623, 10908, 19012, 31635, 23173, 7108,
-      3142, 5660, 3749, 4772, 2962, 1567, 756, 1797, 886, 780, 654, 545, 378, 328, 463, 985,
+    note: "Visitas por día",
+    series: [
+      {
+        label: "TikTok",
+        views: [
+          21, 13, 15, 11, 12, 15, 11, 14, 3872, 6631, 1965, 10094, 9623, 10908, 19012, 31635, 23173, 7108,
+          3142, 5660, 3749, 4772, 2962, 1567, 756, 1797, 886, 780, 654, 545, 378, 328, 463, 985,
+        ],
+      },
+      {
+        label: "YouTube Shorts",
+        views: [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2903, 7245, 5961, 9069, 18953, 9035, 9110,
+          3674, 683, 132, 56, 48, 409, 496, 770,
+        ],
+      },
     ],
-    note: "Visitas por día · estadísticas de TikTok",
   },
 };
 

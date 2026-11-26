@@ -5,18 +5,33 @@ import { results } from "../content/site";
 // no aparece.
 const metrics = results.metrics.filter((m) => m.value);
 
-// El gráfico del caso: visitas por día, como área. Se dibuja en el build (SVG estático, sin JS).
-const { views, start, note } = results.chart;
+// El gráfico del caso: visitas por día de cada plataforma, apiladas (TikTok abajo, YouTube Shorts
+// arriba). Se dibuja en el build (SVG estático, sin JS).
+const { start, note, series } = results.chart;
+const days = series[0].views.length;
+const total = Array.from({ length: days }, (_, i) => series.reduce((sum, s) => sum + (s.views[i] ?? 0), 0));
 const W = 1000;
 const H = 320;
 const PAD = { top: 24, right: 8, bottom: 32, left: 8 };
-const max = Math.max(...views);
+const max = Math.max(...total);
 const top = Math.ceil(max / 10000) * 10000;
-const x = (i: number) => PAD.left + (i / (views.length - 1)) * (W - PAD.left - PAD.right);
+const x = (i: number) => PAD.left + (i / (days - 1)) * (W - PAD.left - PAD.right);
 const y = (v: number) => PAD.top + (1 - v / top) * (H - PAD.top - PAD.bottom);
-const line = views.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("");
-const area = `${line}L${x(views.length - 1).toFixed(1)} ${y(0)}L${x(0).toFixed(1)} ${y(0)}Z`;
-const peak = views.indexOf(max);
+const path = (vals: number[]) => vals.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("");
+
+// Cada capa va del acumulado de las de abajo al acumulado con ella.
+let below = Array<number>(days).fill(0);
+const layers = series.map((s) => {
+  const upper = below.map((b, i) => b + (s.views[i] ?? 0));
+  const back = [...below].reverse();
+  const d = `${path(upper)}${back.map((v, j) => `L${x(days - 1 - j).toFixed(1)} ${y(v).toFixed(1)}`).join("")}Z`;
+  below = upper;
+  return { label: s.label, d };
+});
+const line = path(total);
+const peak = total.indexOf(max);
+const LAYER_CLASS = ["fill-brand-500/70", "fill-surface-900/45"];
+const SWATCH_CLASS = ["bg-brand-500", "bg-surface-900/60"];
 
 const day = (i: number) => {
   const d = new Date(`${start}T12:00:00`);
@@ -24,7 +39,7 @@ const day = (i: number) => {
   return d.toLocaleDateString("es-AR", { day: "numeric", month: "short" }).replace(".", "");
 };
 // Una marca por semana en el eje.
-const ticks = views.map((_, i) => i).filter((i) => i % 7 === 0);
+const ticks = Array.from({ length: days }, (_, i) => i).filter((i) => i % 7 === 0);
 const grid = [top / 2, top];
 const k = (v: number) => `${Math.round(v / 1000)} mil`;
 ---
@@ -37,19 +52,24 @@ const k = (v: number) => `${Math.round(v / 1000)} mil`;
       <p class="section-lead">{results.lead}</p>
 
       <figure class="mt-10 rounded-2xl bg-ink-950 p-4 text-surface-900 sm:p-8">
-        <figcaption class="flex flex-wrap items-baseline justify-between gap-2 font-mono text-xs font-bold tracking-wide text-ink-300 uppercase">
+        <figcaption class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 font-mono text-xs font-bold tracking-wide text-ink-300 uppercase">
           <span>{note}</span>
-          <span>{day(0)} – {day(views.length - 1)}</span>
+          <span class="flex flex-wrap items-center gap-x-4 gap-y-1">
+            {layers.map((l, i) => (
+              <span class="flex items-center gap-1.5"><i class:list={["inline-block size-2.5 rounded-sm", SWATCH_CLASS[i]]}></i>{l.label}</span>
+            ))}
+            <span>{day(0)} – {day(days - 1)}</span>
+          </span>
         </figcaption>
         <div class="mt-4 overflow-x-auto">
-          <svg viewBox={`0 0 ${W} ${H}`} class="h-auto w-full min-w-[520px]" role="img" aria-label={`Visitas por día: casi nada hasta fines de octubre, un pico de ${k(max)} el ${day(peak)} y después varios miles por día.`}>
+          <svg viewBox={`0 0 ${W} ${H}`} class="h-auto w-full min-w-[520px]" role="img" aria-label={`Visitas por día en TikTok y YouTube Shorts: casi nada hasta fines de octubre, un pico de ${k(max)} el ${day(peak)} y después varios miles por día.`}>
             {grid.map((g) => (
               <g>
                 <line x1={PAD.left} x2={W - PAD.right} y1={y(g)} y2={y(g)} stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="4 6" />
                 <text x={W - PAD.right} y={y(g) - 6} text-anchor="end" class="fill-ink-300 font-mono text-[13px]">{k(g)}</text>
               </g>
             ))}
-            <path d={area} class="fill-brand-500/25" />
+            {layers.map((l, i) => <path d={l.d} class={LAYER_CLASS[i]} />)}
             <path d={line} fill="none" class="stroke-brand-500" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
             <line x1={x(peak)} x2={x(peak)} y1={y(max) - 4} y2={y(0)} stroke="currentColor" stroke-width="2" />
             <path d={`M${x(peak) - 7} ${y(max) - 22}h14v8l-7 6l-7 -6z`} fill="currentColor" />
