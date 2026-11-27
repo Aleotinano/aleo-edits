@@ -131,7 +131,7 @@ Instagram). Los efectos de sonido quedan para los videos editados.
   (por WhatsApp: qué publicás y cuántos videos por mes) → 02 Video de prueba **gratis** → 03 Material
   por Drive, entrega **en 1 día** (si es simple, en horas) → 04 **2 rondas de cambios** incluidas; los
   errores míos (una palabra mal escrita) se corrigen siempre, sin contar → "¿Arrancamos con el de
-  prueba?" + sticker de WhatsApp. Portada del destacado: círculo tinta con ícono de lista numerada.
+  prueba?" + sticker de WhatsApp. Portada del destacado: círculo tinta con ícono de valija.
 - **Precios:** no va como destacado (en pesos se desactualiza rápido y en Instagram conviene que te
   escriban). El precio va **solo en la web** (y en la propuesta por WhatsApp), ni en
   la bio ni en historias.
