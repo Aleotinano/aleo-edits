@@ -175,3 +175,16 @@ espalda frente a Premiere → Cortes (ruidos, tomas fallidas, silencios; se ve e
 (mejor con guion; la edición lo potencia) → Subtítulos y animaciones (aparecen y cambian de estilo;
 motion, zooms, sonidos) → Todas las redes (TikTok, Reels, Shorts; recomendación: publicar en todas)
 → "Si querés un video como este, escribime. El primero es de prueba." → cierre de marca.
+
+## 10. Ideas de contenido
+
+- **"Te edito un video gratis"** (idea, 2026-11-27): en TikTok, buscando "editor de video", los que
+  más rinden tienen un gancho de una línea con texto grande y fondo simple: "y quizás soy" (58,5 mil
+  me gusta, respondiendo a "¿buscás editor?"), "Te edito un video gratis" (48,5 mil). "Gratis" rinde
+  más que "barato" ("Edito tus videos por $5", 23,4 mil). La pregunta "¿Buscás un editor de video?"
+  es lo más repetido y rinde menos (3–9 mil). Con cara o personaje conecta más que solo texto. Encaja
+  con el primer video de prueba gratis; cerrar con "Escribime" y el link de la bio.
+- **Carrusel para TikTok en modo photo dump** (propuesta): gancho "Así queda un video antes y después
+  de editarlo" con la línea de tiempo vacía → llena → setup → código → selfie → "Primer video de
+  prueba gratis". 9:16, sin contador, texto lejos de abajo y de la derecha, con sonido en tendencia.
+  El de Instagram (presentación "Hola, soy Aleo", 4:5) se fija en el perfil.
