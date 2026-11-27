@@ -10,8 +10,9 @@ Estado de cada parte: **decidido** · **propuesta** (armada, falta que Aleo la c
 
 ## 1. Posicionamiento — decidido
 
-- **Para quién:** marcas y personas activas en redes que quieren hacer crecer sus cuentas y mejorar
-  su contenido. Abierto también a creadores y canales de entretenimiento.
+- **Para quién:** cualquier cuenta con redes activas: marcas, creadores, negocios, canales de
+  entretenimiento, crezcan o no (2026-11-27: "para cuentas que quieren crecer" dejaba afuera a quien ya
+  tiene seguidores y solo quiere publicar). En los textos se nombra "marcas y creadores".
 - **Qué hago:** edito videos cortos (TikTok, Reels, Shorts) en Premiere, con motion en After Effects.
 - **Qué me diferencia:**
   1. **Edito para la retención.** El algoritmo elige quién ve el video (Para ti); mi trabajo es que
@@ -28,8 +29,21 @@ Estado de cada parte: **decidido** · **propuesta** (armada, falta que Aleo la c
 - **Sin eslóganes ni juegos de palabras.** Los títulos dicen qué hago y para quién. ("Mandame el
   bruto. Yo lo hago pegar." quedó afuera: era de la agencia y es un eslogan.)
 - Nada inventado: solo números, clientes y videos reales.
-- Ejemplos: "Edito videos cortos para cuentas que quieren crecer." · "El primer video es de prueba." ·
+- **No se prometen resultados** ("que la gente mira hasta el final", "que se viralizan"): se dice qué
+  hago. Los resultados se muestran con datos (destacado Resultados).
+- Ejemplos: "Edito Reels, TikToks y Shorts para marcas y creadores." · "El primer video es de prueba." ·
   "Escribime."
+
+**Bio (Instagram, TikTok y YouTube; nombre "Aleo | Editor de video"):**
+
+```
+Edito Reels, TikToks y Shorts para marcas y creadores
+🎬 Primer video de prueba gratis
+💸 Desde $18.000 por video
+👇 Escribime
+```
+
+Link: el WhatsApp (`https://wa.me/549…`) hasta que la web esté publicada.
 
 ## 3. Paleta — decidido
 
