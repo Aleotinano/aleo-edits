@@ -34,12 +34,21 @@ Estado de cada parte: **decidido** · **propuesta** (armada, falta que Aleo la c
 - Ejemplos: "Edito Reels, TikToks y Shorts para marcas y creadores." · "El primer video es de prueba." ·
   "Escribime."
 
-**Bio (Instagram, TikTok y YouTube; nombre "Aleo | Editor de video"):**
+**Bio** (nombre "Aleo | Editor de video"; **sin precio**: el precio va solo en la web).
+
+Instagram y YouTube:
 
 ```
 Edito Reels, TikToks y Shorts para marcas y creadores
 🎬 Primer video de prueba gratis
-💸 Desde $18.000 por video
+👇 Escribime
+```
+
+TikTok (máximo 80 caracteres):
+
+```
+Edito Reels, TikToks y Shorts
+🎬 Primer video de prueba gratis
 👇 Escribime
 ```
 
@@ -124,8 +133,8 @@ Instagram). Los efectos de sonido quedan para los videos editados.
   errores míos (una palabra mal escrita) se corrigen siempre, sin contar → "¿Arrancamos con el de
   prueba?" + sticker de WhatsApp. Portada del destacado: círculo tinta con ícono de lista numerada.
 - **Precios:** no va como destacado (en pesos se desactualiza rápido y en Instagram conviene que te
-  escriban). La referencia en la bio: "Desde $18.000 por video". La tabla completa, en la web y en la
-  propuesta por WhatsApp.
+  escriban). El precio va **solo en la web** (y en la propuesta por WhatsApp), ni en
+  la bio ni en historias.
 
 ## 9. Precios — decidido (2026-11-27)
 
