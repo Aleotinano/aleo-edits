@@ -89,17 +89,26 @@ la cabeza derecha y mirada a cámara.
 Círculo tinta con un ícono de línea en crema; **Resultados va en azul** (lo que más vende).
 Orden: **Qué incluye · Resultados · Cómo trabajo · Precios** (Precios, cuando estén definidos).
 
-Las historias son **placas visuales** (no alguien hablando), con la plantilla del post:
+Las historias son **placas visuales** (no alguien hablando), con la plantilla del post en 9:16
+(1080×1920; texto entre los 250 px de arriba y de abajo), animadas con entradas de texto (5 s cada
+una) y **sin efectos de sonido** (se probaron y quedaba mejor sin; si acaso, el sticker de música de
+Instagram). Los efectos de sonido quedan para los videos editados.
 
 - **Qué incluye** (en lugar de "Trabajos"): portada "Qué incluye cada video" → Cortes → Gancho →
   Subtítulos y animaciones → Todas las redes + "El primero es de prueba" / Escribime, con link al
   video "Qué incluye cada video".
-- **Resultados** (propuesta): "De cero a 222 mil visitas en su primer mes" → captura de TikTok
-  (153 mil, 92 % Para ti) → captura de YouTube Shorts (69 mil; un Short de 42.500) → qué hice
-  (cortes, gancho, subtítulos, publicar en todas las redes) → "¿Querés esto para tu cuenta?
-  Escribime". En las capturas se tapa el nombre y la foto de la cuenta.
-- **Cómo trabajo** (propuesta): Me escribís por WhatsApp → Video de prueba gratis → Material por
-  Drive → Entrega con fecha y cambios hasta que quede bien → Escribime.
+- **Resultados** (decidido, hecho el 2026-11-27): "De cero a 222 mil visitas en menos de un mes, en
+  dos cuentas nuevas de un cliente que arrancaron con 0 seguidores" + nota "TIKTOK 26 DÍAS · YOUTUBE
+  18 DÍAS" → foto de TikTok Studio (153 mil; pico de 32 mil el 4/11) → "92 % llegó por el Para ti" →
+  foto de YouTube Studio ("YouTube Shorts · 18 días": 69 mil visitas y 350 horas; un Short de 42.500)
+  → Qué hice (cortes, gancho, subtítulos, animaciones, efectos de sonido, publicar en todas las redes)
+  → "¿Querés esto para tu cuenta?" + sticker de WhatsApp. Las fotos al panel se **recortan** a las
+  métricas y el gráfico: no se ve el nombre, la bio, las miniaturas ni las pestañas.
+- **Cómo trabajo** (decidido, hecho el 2026-11-27): portada "Cómo trabajo · 4 pasos" → 01 Me escribís
+  (por WhatsApp: qué publicás y cuántos videos por mes) → 02 Video de prueba **gratis** → 03 Material
+  por Drive, entrega **en 1 día** (si es simple, en horas) → 04 **2 rondas de cambios** incluidas; los
+  errores míos (una palabra mal escrita) se corrigen siempre, sin contar → "¿Arrancamos con el de
+  prueba?" + sticker de WhatsApp. Portada del destacado: círculo tinta con ícono de lista numerada.
 - **Precios:** a decidir (objetivo en la web: desde USD 15 por video).
 
 ### Cierre de los videos — decidido

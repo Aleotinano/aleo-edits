@@ -125,7 +125,8 @@ export const about = {
 export const process = [
   { title: "Me escribís", text: "Por WhatsApp me contás qué publicás y cuántos videos querés por mes." },
   { title: "Video de prueba", text: "Edito uno gratis con tu material, así ves cómo trabajo antes de decidir." },
-  { title: "Edito con fecha", text: "Subís el material a una carpeta de Drive y cada video tiene su día de entrega. Cambios hasta que quede bien." },
+  { title: "Material por Drive", text: "Subís lo que grabaste a una carpeta compartida y te entrego el video en 1 día. Si es simple, en horas." },
+  { title: "Cambios", text: "2 rondas de cambios incluidas. Si es un error mío, como una palabra mal escrita, lo corrijo siempre, sin contar." },
 ];
 
 // TODO: PROPUESTA, no decidido (objetivo 15–20 USD por video). from vacío = no se muestra el precio.
