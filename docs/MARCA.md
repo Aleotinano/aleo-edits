@@ -109,7 +109,27 @@ Instagram). Los efectos de sonido quedan para los videos editados.
   por Drive, entrega **en 1 día** (si es simple, en horas) → 04 **2 rondas de cambios** incluidas; los
   errores míos (una palabra mal escrita) se corrigen siempre, sin contar → "¿Arrancamos con el de
   prueba?" + sticker de WhatsApp. Portada del destacado: círculo tinta con ícono de lista numerada.
-- **Precios:** a decidir (objetivo en la web: desde USD 15 por video).
+- **Precios:** no va como destacado (en pesos se desactualiza rápido y en Instagram conviene que te
+  escriban). La referencia en la bio: "Desde $18.000 por video". La tabla completa, en la web y en la
+  propuesta por WhatsApp.
+
+## 9. Precios — decidido (2026-11-27)
+
+En pesos argentinos, con el estimado en dólares al lado (dólar de referencia: ~$1.600, el de USDT).
+
+| | Por video | Total por mes |
+|---|---|---|
+| Video suelto, o menos de 20 | $24.000 (≈ USD 15) | — |
+| Tanda de 20 | $20.000 (≈ USD 12,5) | $400.000 |
+| Tanda de 30 | $18.000 (≈ USD 11,25) | $540.000 |
+
+- Incluye: cortes, gancho, subtítulos, animaciones, efectos de sonido, 2 rondas de cambios, entrega
+  en 1 día. El primer video es de prueba y gratis.
+- Se cotiza aparte, pactado con el cliente: videos solo de motion graphics o pedidos fuera de lo
+  incluido. Volúmenes de más de 30 (multicuenta), caso por caso.
+- Referencia del mercado (2026): Workana Latam USD 10–45 por video; un editor de 2 h 30 por video
+  en la tanda de 30 queda en ~$7.200 la hora. Es precio de entrada: lo primero a subir con la agenda
+  llena.
 
 ### Cierre de los videos — decidido
 Solo en los videos propios y del portfolio, **nunca en los de clientes**. 1,5 s sobre fondo tinta:
