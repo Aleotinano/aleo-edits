@@ -30,7 +30,7 @@ export const site = {
   name: "Aleo Edits",
   handle: "aleo.edits",
   url: "https://aleoedits.com", // TODO: el dominio, o la URL de Vercel mientras tanto
-  description: "Editor de video corto. Edito TikToks, Reels y Shorts para marcas y personas que quieren hacer crecer sus cuentas, con foco en la retención.",
+  description: "Editor de video corto. Edito TikToks, Reels y Shorts para marcas y creadores.",
   // TODO: número real, con código de país y sin signos (54 9 11 …).
   whatsapp: "5491100000000",
   whatsappMessage: "Hola Aleo, vi tu portfolio y quiero saber más sobre la edición de videos.",
@@ -44,9 +44,9 @@ export const site = {
 export const hero = {
   eyebrow: "Editor de video corto · TikTok · Reels · Shorts",
   // Sin eslogan (docs/MARCA.md, voz): dice qué hago y para quién.
-  title: "Edito videos cortos para",
-  highlight: "cuentas que quieren crecer.",
-  lead: "El algoritmo elige quién ve tu video; mi trabajo es que esa gente se quede a verlo. Mirá los trabajos y, si te gusta, te edito uno de prueba gratis.",
+  title: "Edito Reels, TikToks y Shorts para",
+  highlight: "marcas y creadores.",
+  lead: "Me mandás lo que grabaste y te lo devuelvo listo para publicar: cortes, gancho, subtítulos, animaciones y sonido. El primero es de prueba y gratis.",
   cta: "Escribime por WhatsApp",
   ctaWork: "Ver trabajos",
   // El showreel: lo mejor de todo en 30 a 45 s, vertical 9:16. TODO: mp4 + poster en public/videos/.
@@ -60,7 +60,7 @@ export const work: WorkItem[] = [
   { title: "Cámara", tags: ["Cámara"], text: "Zooms, reencuadres y movimientos de cámara en edición." },
   { title: "Subtítulos", tags: ["Subtítulos"], text: "Estilos de subtítulos, animaciones y palabras destacadas." },
   { title: "Motion graphics", tags: ["Motion"], text: "Íconos de redes, botones de seguir, plantillas y gráficos." },
-  // TODO: con el permiso de Lean (y dos líneas suyas para la web, si quiere).
+  // Lean dio permiso para mostrar su trabajo (2026-11-28). TODO: el video exportado en public/videos/.
   { title: "Comparaciones de comida", client: "Lean", tags: ["Clientes", "Motion"], text: "Fitness: animaciones de comida en After Effects." },
   // TODO: link al video de "Filosofía de un Bhikkhu".
   { title: "Karma", client: "Filosofía de un Bhikkhu", tags: ["Clientes", "Subtítulos"], text: "Historia narrada con b-roll, voz y subtítulos." },
@@ -129,11 +129,18 @@ export const process = [
   { title: "Cambios", text: "2 rondas de cambios incluidas. Si es un error mío, como una palabra mal escrita, lo corrijo siempre, sin contar." },
 ];
 
-// TODO: PROPUESTA, no decidido (objetivo 15–20 USD por video). from vacío = no se muestra el precio.
+// Precios en pesos, con el estimado en dólares (docs/MARCA.md §9; dólar de referencia ~$1.600).
+// Van solo en la web: ni en la bio ni en historias. from vacío = no se muestran.
 export const pricing = {
-  from: "USD 15",
+  from: "$18.000",
   unit: "por video",
-  note: "Abono mensual según la cantidad de videos. Sin permanencia.",
+  tiers: [
+    { name: "Video suelto", detail: "o menos de 20 por mes", price: "$24.000", usd: "≈ USD 15", total: "" },
+    { name: "Tanda de 20", detail: "5 por semana", price: "$20.000", usd: "≈ USD 12,5", total: "$400.000 por mes" },
+    { name: "Tanda de 30", detail: "1 por día", price: "$18.000", usd: "≈ USD 11", total: "$540.000 por mes" },
+  ],
+  includes: "Cortes, gancho, subtítulos, animaciones, efectos de sonido, 2 rondas de cambios y entrega en 1 día.",
+  note: "Videos solo de motion graphics o pedidos fuera de lo incluido se cotizan aparte. Sin permanencia.",
 };
 
 export const contact = {
