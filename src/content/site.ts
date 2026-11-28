@@ -31,8 +31,8 @@ export const site = {
   handle: "aleo.edits",
   url: "https://aleoedits.com", // TODO: el dominio, o la URL de Vercel mientras tanto
   description: "Editor de video corto. Edito TikToks, Reels y Shorts para marcas y creadores.",
-  // TODO: número real, con código de país y sin signos (54 9 11 …).
-  whatsapp: "5491100000000",
+  // Con código de país y sin signos: +54 9 264 615-8273.
+  whatsapp: "5492646158273",
   whatsappMessage: "Hola Aleo, vi tu portfolio y quiero saber más sobre la edición de videos.",
   email: "", // TODO
   // En YouTube el identificador es @aleo_edits (aleo.edits estaba tomado). Vacías no se muestran.
