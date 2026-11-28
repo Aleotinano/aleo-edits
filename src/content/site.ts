@@ -13,7 +13,7 @@ export type WorkItem = {
   /** Una línea debajo de la tarjeta: qué muestra el video. */
   text?: string;
   views?: string;
-  /** mp4 vertical 9:16 en public/videos/ (720p, menos de 3 MB). */
+  /** mp4 vertical 9:16 en public/videos/ (720p, menos de 5 MB). */
   src?: string;
   /** Portada .webp en public/videos/. */
   poster?: string;
@@ -60,7 +60,16 @@ export const work: WorkItem[] = [
   { title: "Cámara", tags: ["Cámara"], text: "Zooms, reencuadres y movimientos de cámara en edición." },
   { title: "Subtítulos", tags: ["Subtítulos"], text: "Estilos de subtítulos, animaciones y palabras destacadas." },
   { title: "Motion graphics", tags: ["Motion"], text: "Íconos de redes, botones de seguir, plantillas y gráficos." },
-  // Lean dio permiso para mostrar su trabajo (2026-11-28). TODO: el video exportado en public/videos/.
+  // Lean dio permiso para mostrar su trabajo (2026-11-28).
+  {
+    title: "Tier list de carbohidratos",
+    client: "Lean",
+    tags: ["Clientes", "Motion", "Subtítulos"],
+    text: "Fitness: tier list con la comida animada en After Effects y subtítulos palabra por palabra.",
+    src: "/videos/lean-tier-list-carbo.mp4",
+    poster: "/videos/lean-tier-list-carbo.webp",
+  },
+  // TODO: el video 01 de Lean (comparaciones de comida), cuando esté exportado.
   { title: "Comparaciones de comida", client: "Lean", tags: ["Clientes", "Motion"], text: "Fitness: animaciones de comida en After Effects." },
   // TODO: link al video de "Filosofía de un Bhikkhu".
   { title: "Karma", client: "Filosofía de un Bhikkhu", tags: ["Clientes", "Subtítulos"], text: "Historia narrada con b-roll, voz y subtítulos." },
