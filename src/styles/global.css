@@ -133,13 +133,14 @@
   @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-medium transition-colors;
 }
 
-/* El botón principal es azul con letra blanca (tinta sobre azul no se lee). */
+/* El botón principal es azul con letra blanca (tinta sobre azul no se lee). Sin borde ni sombra:
+   el estilo es minimalista (docs/MARCA.md). */
 @utility btn-primary {
-  @apply btn border-2 border-ink-950 bg-brand-500 text-white hover:bg-brand-600;
+  @apply btn bg-brand-500 text-white hover:bg-brand-600;
 }
 
 @utility btn-dark {
-  @apply btn border-2 border-ink-950 bg-ink-950 text-surface-900 hover:bg-ink-700;
+  @apply btn bg-ink-950 text-surface-900 hover:bg-ink-700;
 }
 
 @utility btn-secondary {
@@ -156,16 +157,14 @@
 }
 
 @utility section-title {
-  @apply text-4xl leading-[0.95] font-extrabold tracking-[-0.035em] text-balance uppercase sm:text-6xl;
+  @apply text-4xl leading-[1.02] font-extrabold tracking-[-0.04em] text-balance sm:text-6xl;
 }
 
 @utility section-lead {
   @apply mt-5 max-w-2xl text-lg text-ink-700 text-pretty sm:text-xl;
 }
 
-/* La palabra destacada de un título: un bloque azul detrás, con la letra en crema. Cubre solo la altura de las
-   mayúsculas (no toda la caja de la letra), así no pisa la línea de arriba con interlineado justo. */
+/* La palabra destacada de un título: en azul, como en las placas y las historias. */
 @utility highlight {
-  @apply px-[0.12em] text-surface-900 [box-decoration-break:clone];
-  background-image: linear-gradient(transparent 16%, var(--color-brand-500) 16% 86%, transparent 86%);
+  @apply text-brand-500;
 }

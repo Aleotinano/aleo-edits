@@ -76,7 +76,7 @@ export const work: WorkItem[] = [
 // Total del gráfico (20/10 al 22/11): 222.101 visitas.
 export const results = {
   eyebrow: "Caso real · TikTok y YouTube",
-  title: "De cero a 222 mil visitas en su primer mes",
+  title: "De cero a 222 mil visitas en menos de un mes",
   lead: "Dos cuentas nuevas, una en TikTok y otra en YouTube Shorts, en sus primeras semanas con videos editados por mí. Sin seguidores al empezar.",
   metrics: [
     { value: "222 mil", label: "visitas en el primer mes" },
@@ -117,7 +117,7 @@ export const about = {
   photo: "/aleo.webp",
   paragraphs: [
     "Soy Aleo y edito videos cortos para TikTok, Reels y Shorts. Edito en Premiere y animo en After Effects: los cortes, el gancho, los subtítulos y los gráficos.",
-    "Edito para la retención: que la gente que llega desde el Para ti se quede hasta el final. Y me gusta combinar la edición con la programación: automatizo lo repetitivo para que el tiempo vaya a lo que se ve.",
+    "Me gusta combinar la edición con la programación: automatizo lo repetitivo para que el tiempo vaya a lo que se ve.",
     "Trabajás directo conmigo: el que te responde es el que edita tu video.",
   ],
 };

@@ -17,7 +17,7 @@ const caseValue = results.metrics[0]?.value ?? "";
   <div class:list={["container-page grid items-center gap-10 pt-12 pb-16 lg:gap-16 lg:py-20", showReel && "lg:grid-cols-[minmax(0,1fr)_auto]"]}>
     <div>
       <p class="eyebrow">{hero.eyebrow}</p>
-      <h1 class="mt-5 text-[2.6rem] leading-[0.95] font-extrabold tracking-[-0.035em] text-balance uppercase sm:text-6xl 2xl:text-7xl">
+      <h1 class="mt-5 text-[2.6rem] leading-[1.02] font-extrabold tracking-[-0.04em] text-balance sm:text-6xl 2xl:text-7xl">
         {hero.title} <span class="highlight">{hero.highlight}</span>
       </h1>
       <p class="mt-6 max-w-xl text-lg text-ink-700 text-pretty sm:text-xl">{hero.lead}</p>
@@ -42,7 +42,7 @@ const caseValue = results.metrics[0]?.value ?? "";
 
     {showReel && (
       <div class="mx-auto w-[70%] max-w-xs sm:w-1/2 lg:w-80 xl:w-96">
-        <VideoCard item={reel} class="rounded-2xl border-2 border-ink-950 shadow-[8px_8px_0_var(--color-ink-950)]" missing={!isReady(reel)} />
+        <VideoCard item={reel} class="rounded-2xl" missing={!isReady(reel)} />
       </div>
     )}
   </div>
