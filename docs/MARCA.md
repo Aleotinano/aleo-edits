@@ -135,7 +135,7 @@ Instagram). Los efectos de sonido quedan para los videos editados.
   (por WhatsApp: qué publicás y cuántos videos por mes) → 02 Video de prueba **gratis** → 03 Material
   por Drive, entrega **en 1 día** (si es simple, en horas) → 04 **2 rondas de cambios** incluidas; los
   errores míos (una palabra mal escrita) se corrigen siempre, sin contar → "¿Arrancamos con el de
-  prueba?" + sticker de WhatsApp. Portada del destacado: círculo tinta con ícono de valija.
+  prueba?" *(2026-11-30: en la web ya no se nombran las rondas; el destacado queda como está.)* + sticker de WhatsApp. Portada del destacado: círculo tinta con ícono de valija.
 - **Precios:** no va como destacado (en pesos se desactualiza rápido y en Instagram conviene que te
   escriban). El precio va **solo en la propuesta por WhatsApp**: ni en la web, ni en la bio, ni en
   historias.
@@ -155,8 +155,10 @@ En pesos argentinos, con el estimado en dólares al lado (dólar de referencia: 
 | Tanda de 30 | $18.000 (≈ USD 11,25) | $540.000 |
 | Personalizado | A cotizar | — |
 
-- Incluye: cortes, gancho, subtítulos, animaciones, efectos de sonido, 2 rondas de cambios, entrega
-  en 1 día. El primer video es de prueba y gratis.
+- Incluye: cortes, gancho, subtítulos, animaciones, efectos de sonido y música, **ideas para
+  grabar** (sugerencias de temas y ganchos según el nicho, no guiones escritos), entrega en 1 día.
+  El primer video es de prueba y gratis. Los cambios no tienen un número fijo en la web
+  (2026-11-30: nunca hizo falta); si un cliente pide de más, se habla en la propuesta.
 - **Personalizado** (2026-11-30): para videos más simples o más complejos que lo incluido (por
   ejemplo, solo motion graphics). En la web dice «A cotizar» con un link a WhatsApp («Contame el
   caso»). Volúmenes de más de 30 (multicuenta), también por acá, caso por caso.

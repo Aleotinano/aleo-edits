@@ -4,10 +4,12 @@ import { breakdown } from "../content/site";
 
 // Un video por dentro (docs/WEB_DISENO.md). El video queda limpio; al lado (debajo en el celular):
 // 1. el chip azul con la técnica que está pasando y el tiempo, como el capítulo de YouTube;
-// 2. la barra de progreso cortada en tramos, uno por momento (tocar un tramo salta a su inicio);
+// 2. la barra de progreso cortada en tramos, uno por momento. Toda la barra es una zona de toque de
+//    44 px de alto (2026-11-30: los tramos medían 6 px de alto y algunos 4 de ancho): tocar un
+//    punto salta a ese momento; con el teclado es un slider y las flechas saltan de tramo en tramo;
 // 3. la leyenda con cada técnica una sola vez (tocar una salta a la próxima vez que aparece);
-// 4. la descripción del momento, en una caja de alto fijo. En el celular está oculta y se abre al
-//    tocar el chip.
+// 4. la descripción del momento, siempre a la vista, en una caja que mide lo que la más larga.
+// Sobre el video, los botones de pausa y sonido.
 // Los huecos entre notas son tramos de `idle` (los subtítulos, que van en todo el video).
 const { video, notes, idle, duration } = breakdown;
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -46,49 +48,73 @@ const first = segments[0];
             data-bd-video
             aria-label={`${video.title}, ${video.client}`}
           />
-          <button
-            type="button"
-            class="absolute right-2 bottom-2 hidden size-8 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/70"
-            aria-label="Activar el sonido"
-            data-bd-sound
-          >
-            <Icon name="muted" class="size-4" />
-            <Icon name="speaker" class="hidden size-4" />
-          </button>
+          <!-- Pausa y sonido, de 44 px (con JS; sin JS quedan los controles del navegador). La pausa
+               también sirve cuando el celular no deja arrancar solo al video (ahorro de batería). -->
+          <div class="absolute right-2 bottom-2 hidden gap-2" data-bd-controls>
+            <button
+              type="button"
+              class="flex size-11 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/70"
+              aria-label="Reproducir"
+              data-bd-play
+            >
+              <Icon name="play" class="size-5 translate-x-px" />
+              <Icon name="pause" class="hidden size-5" />
+            </button>
+            <button
+              type="button"
+              class="flex size-11 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/70"
+              aria-label="Activar el sonido"
+              data-bd-sound
+            >
+              <Icon name="muted" class="size-5" />
+              <Icon name="speaker" class="hidden size-5" />
+            </button>
+          </div>
         </figure>
 
         <div class="min-w-0">
-          <!-- 1. La técnica de ahora y el tiempo. En el celular, el chip abre la descripción. -->
+          <!-- 1. La técnica de ahora y el tiempo. El chip es solo una etiqueta: la descripción se ve
+               siempre (2026-11-30; antes, en el celular, había que abrirla con el chip). -->
           <div class="flex items-center justify-between gap-3">
-            <button type="button" class="inline-flex items-center gap-1 rounded-md bg-brand-500 px-2.5 py-1 text-sm font-medium text-white sm:pointer-events-none" aria-expanded="false" aria-controls="bd-desc" data-bd-chip>
-              <span data-bd-chip-label>{first.label}</span>
-              <Icon name="chevron-down" class="bd-chevron size-3.5 transition-transform sm:hidden" />
-            </button>
+            <span class="inline-flex items-center rounded-md bg-brand-500 px-2.5 py-1 text-sm font-medium text-white" data-bd-chip-label>{first.label}</span>
             <p class="font-mono text-sm text-ink-500 tabular-nums"><span class="text-ink-950" data-bd-time>0:00</span> / {clock(duration)}</p>
           </div>
 
-          <!-- 2. La barra en tramos. -->
-          <div class="mt-3 flex h-3 items-center gap-0.5" role="group" aria-label="Momentos del video">
+          <!-- 2. La barra en tramos: se ve de 6 px y se toca en 44 (12 de la barra y 16 arriba y abajo). -->
+          <div
+            class="bd-bar relative mt-4 flex h-3 cursor-pointer items-center gap-0.5 rounded-sm before:absolute before:inset-x-0 before:-inset-y-4"
+            role="slider"
+            tabindex="0"
+            aria-label="Momento del video"
+            aria-valuemin="0"
+            aria-valuemax={Math.round(duration)}
+            aria-valuenow="0"
+            aria-valuetext={`${clock(first.start)} · ${first.label}`}
+            data-bd-bar
+          >
             {segments.map((s, i) => (
-              <button
-                type="button"
-                class="bd-seg h-1.5 min-w-1 rounded-full bg-line-strong transition-colors hover:h-2.5"
+              <span
+                class="bd-seg h-1.5 min-w-1 rounded-full bg-line-strong transition-[height,background-color]"
                 style={`flex:${(s.end - s.start).toFixed(2)}`}
-                title={`${clock(s.start)} · ${s.label}`}
-                aria-label={`Ir a ${s.label}, ${clock(s.start)}`}
                 data-bd-seg={i}
                 data-start={s.start}
                 data-end={s.end}
                 data-label={s.label}
                 data-text={s.text}
-              />
+              ></span>
             ))}
           </div>
 
-          <!-- 4. La descripción: en el celular, debajo de la barra (se abre con el chip); en PC, al final. -->
-          <div id="bd-desc" class="bd-desc mt-3 sm:order-last" data-bd-desc>
-            <p class="font-mono text-xs text-brand-600 tabular-nums" data-bd-desc-head>{clock(first.start)} · {first.label}</p>
-            <p class="mt-1 text-ink-700 text-pretty" data-bd-desc-text>{first.text}</p>
+          <!-- 4. La descripción: en el celular, debajo de la barra; en PC, al final. Están todas, una
+               encima de otra en la misma celda, y se ve la del momento actual: la caja mide lo que la
+               más larga en cualquier ancho, así la leyenda no salta mientras corre el video. -->
+          <div class="bd-desc mt-3 grid sm:order-last">
+            {segments.map((s, i) => (
+              <div class="bd-note" data-bd-note={i} data-active={i === 0 ? "" : undefined}>
+                <p class="font-mono text-xs text-brand-600 tabular-nums">{clock(s.start)} · {s.label}</p>
+                <p class="mt-1 text-ink-700 text-pretty">{s.text}</p>
+              </div>
+            ))}
           </div>
 
           <!-- 3. La leyenda. -->
@@ -96,7 +122,7 @@ const first = segments[0];
           <ul class="mt-2 flex flex-wrap gap-2">
             {techniques.map((t) => (
               <li>
-                <button type="button" class="bd-tech rounded-md border border-line-field px-2.5 py-1 text-sm text-ink-700 transition-colors hover:border-line-strong hover:text-ink-950" data-bd-tech={t}>{t}</button>
+                <button type="button" class="bd-tech inline-flex min-h-10 items-center rounded-md border border-line-field px-3 text-sm text-ink-700 transition-colors hover:border-line-strong hover:text-ink-950" data-bd-tech={t}>{t}</button>
               </li>
             ))}
           </ul>
@@ -111,12 +137,12 @@ const first = segments[0];
     const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
     const video = $<HTMLVideoElement>("[data-bd-video]");
     const sound = $<HTMLButtonElement>("[data-bd-sound]");
-    const chip = $<HTMLButtonElement>("[data-bd-chip]");
+    const playBtn = $<HTMLButtonElement>("[data-bd-play]");
     const chipLabel = $("[data-bd-chip-label]");
     const time = $("[data-bd-time]");
-    const descHead = $("[data-bd-desc-head]");
-    const descText = $("[data-bd-desc-text]");
-    const segs = [...root.querySelectorAll<HTMLButtonElement>("[data-bd-seg]")];
+    const notes = [...root.querySelectorAll<HTMLElement>("[data-bd-note]")];
+    const bar = $("[data-bd-bar]");
+    const segs = [...root.querySelectorAll<HTMLElement>("[data-bd-seg]")];
     const techs = [...root.querySelectorAll<HTMLButtonElement>("[data-bd-tech]")];
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -124,9 +150,15 @@ const first = segments[0];
 
     // Con JS, los controles propios reemplazan a los del navegador.
     video.controls = false;
-    sound.classList.replace("hidden", "flex");
+    $("[data-bd-controls]").classList.replace("hidden", "flex");
 
     let current = -1;
+    // El valor del slider se actualiza al cambiar de tramo y al saltar, no en cada cuadro (un
+    // lector de pantalla lo leería sin parar).
+    const announce = () => {
+      bar.setAttribute("aria-valuenow", String(Math.floor(video.currentTime)));
+      bar.setAttribute("aria-valuetext", `${clock(video.currentTime)} · ${segs[Math.max(0, current)].dataset.label}`);
+    };
     const render = () => {
       const t = video.currentTime;
       time.textContent = clock(t);
@@ -136,9 +168,9 @@ const first = segments[0];
       current = i;
       const seg = segs[i];
       chipLabel.textContent = seg.dataset.label!;
-      descHead.textContent = `${clock(start(seg))} · ${seg.dataset.label}`;
-      descText.textContent = seg.dataset.text!;
+      notes.forEach((n, j) => n.toggleAttribute("data-active", j === i));
       techs.forEach((b) => b.toggleAttribute("data-active", b.dataset.bdTech === seg.dataset.label));
+      announce();
     };
     let raf = 0;
     const loop = () => {
@@ -148,12 +180,22 @@ const first = segments[0];
     video.addEventListener("play", () => !raf && loop());
     video.addEventListener("seeked", render);
 
+    // Pausa: el botón o tocar el video. Si la pausa es del usuario, no vuelve a arrancar solo al
+    // entrar en pantalla. El ícono sigue al video (también cuando se pausa al salir de pantalla).
     let userPaused = false;
-    video.addEventListener("click", () => {
+    const toggle = () => {
       userPaused = !video.paused;
       if (video.paused) video.play().catch(() => {});
       else video.pause();
-    });
+    };
+    video.addEventListener("click", toggle);
+    playBtn.addEventListener("click", toggle);
+    const syncPlay = () => {
+      playBtn.setAttribute("aria-label", video.paused ? "Reproducir" : "Pausar");
+      playBtn.querySelectorAll("svg").forEach((svg, i) => svg.classList.toggle("hidden", video.paused ? i === 1 : i === 0));
+    };
+    video.addEventListener("play", syncPlay);
+    video.addEventListener("pause", syncPlay);
 
     sound.addEventListener("click", () => {
       video.muted = !video.muted;
@@ -162,20 +204,44 @@ const first = segments[0];
       if (video.paused) video.play().catch(() => {});
     });
 
-    // En el celular, el chip abre y cierra la descripción.
-    chip.addEventListener("click", () => {
-      const open = !root.hasAttribute("data-open");
-      root.toggleAttribute("data-open", open);
-      chip.setAttribute("aria-expanded", String(open));
-    });
-
     const seek = (t: number) => {
       video.currentTime = Math.min(t + 0.01, (video.duration || t + 1) - 0.05);
       userPaused = false;
       video.play().catch(() => {});
       render();
+      announce();
     };
-    segs.forEach((s) => s.addEventListener("click", () => seek(start(s))));
+
+    // Tocar la barra salta al punto tocado: el tramo que está bajo el dedo (o el más cercano, si
+    // cae en el hueco entre dos) y la parte de ese tramo. Se mide por tramo y no por el ancho
+    // entero porque los huecos entre tramos correrían el tiempo hasta 3 s al final.
+    const timeAt = (x: number) => {
+      let seg = segs[0];
+      let distance = Infinity;
+      for (const s of segs) {
+        const r = s.getBoundingClientRect();
+        const d = x < r.left ? r.left - x : x > r.right ? x - r.right : 0;
+        if (d < distance) [seg, distance] = [s, d];
+      }
+      const r = seg.getBoundingClientRect();
+      const f = Math.min(Math.max((x - r.left) / r.width, 0), 1);
+      return start(seg) + f * (Number(seg.dataset.end) - start(seg));
+    };
+    bar.addEventListener("click", (e) => seek(timeAt(e.clientX)));
+
+    // Con el teclado: → y ↑ van al próximo tramo; ← y ↓ al principio del tramo (o al anterior, si
+    // ya está al principio); Inicio y Fin, al primero y al último.
+    bar.addEventListener("keydown", (e) => {
+      const i = Math.max(0, current);
+      let to: number | undefined;
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") to = i < segs.length - 1 ? start(segs[i + 1]) : undefined;
+      else if (e.key === "ArrowLeft" || e.key === "ArrowDown") to = i > 0 && video.currentTime - start(segs[i]) < 1 ? start(segs[i - 1]) : start(segs[i]);
+      else if (e.key === "Home") to = 0;
+      else if (e.key === "End") to = start(segs[segs.length - 1]);
+      else return;
+      e.preventDefault();
+      if (to !== undefined) seek(to);
+    });
     // La técnica salta a la próxima vez que aparece después de ahora (o vuelve a la primera).
     techs.forEach((b) =>
       b.addEventListener("click", () => {
@@ -211,20 +277,19 @@ const first = segments[0];
       margin-top: 1.5rem;
       border-top: 1px solid var(--color-line);
       padding-top: 1rem;
-      min-height: 7.5rem;
     }
   }
-  /* En el celular la descripción está cerrada hasta tocar el chip. */
-  @media (max-width: 39.99rem) {
-    .bd-desc {
-      display: none;
-    }
-    [data-open] .bd-desc {
-      display: block;
-    }
-    [data-open] .bd-chevron {
-      rotate: 180deg;
-    }
+  /* Todas las descripciones en la misma celda; se ve la del momento actual. */
+  .bd-note {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+  .bd-note[data-active] {
+    visibility: visible;
+  }
+  /* La barra entera reacciona al mouse (los tramos quedan debajo de su zona de toque). */
+  .bd-bar:hover .bd-seg {
+    height: 0.5rem;
   }
   .bd-seg[data-state="past"] {
     background: var(--color-ink-950);

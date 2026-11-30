@@ -23,7 +23,7 @@ const placeholder = ["bg-surface-600", "bg-surface-500", "bg-surface-700"][tone 
     item.src && !(still && item.poster) ? (
       <video
         class="absolute inset-0 size-full bg-player object-cover"
-        src={item.src}
+        src={item.preview ?? item.src}
         poster={item.poster}
         muted
         loop

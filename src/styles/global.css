@@ -1,7 +1,9 @@
 @import "tailwindcss";
-@import "@fontsource/geist/400.css";
-@import "@fontsource/geist/500.css";
-@import "@fontsource/geist-mono/500.css";
+/* Solo el subconjunto latino (cubre todo el español, «», ·, –): con todos, Vite metía 8 fuentes
+   en base64 dentro del CSS (38 de sus 67 KB) que la página nunca usa. */
+@import "@fontsource/geist/latin-400.css";
+@import "@fontsource/geist/latin-500.css";
+@import "@fontsource/geist-mono/latin-500.css";
 
 /* La identidad de Aleo Edits (docs/MARCA.md): crema de fondo, tinta para el texto y un solo
    azul, el de la pista del medio del logo. Geist para todo lo que se lee; Geist Mono para
@@ -39,8 +41,9 @@
 
   --color-player: #0f0f0f;
   --color-whatsapp: #25d366;
-  /* La pestaña y el gráfico de YouTube Shorts en Resultados (el rojo de YouTube, apenas más suave). */
-  --color-youtube: #e5322d;
+  /* La pestaña y el gráfico de YouTube Shorts en Resultados (el rojo de YouTube, apenas más oscuro:
+     #e5322d daba 4,35:1 con la letra blanca de la pestaña; este da 4,78:1, 2026-11-30). */
+  --color-youtube: #d92f2a;
 }
 
 @layer base {

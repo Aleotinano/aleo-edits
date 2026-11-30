@@ -3,6 +3,7 @@
 // (npm run dev) lo que falta aparece como tarjeta gris con "Falta", así se ve qué queda por cargar.
 
 import leanTierList from "./breakdowns/lean-tier-list.json";
+import type { FeatureIconName } from "../components/FeatureIcon.astro";
 
 export type Tag = "Tipografía" | "Cámara" | "Subtítulos" | "Motion" | "Clientes";
 
@@ -15,8 +16,13 @@ export type WorkItem = {
   /** Una línea debajo de la tarjeta: qué muestra el video. */
   text?: string;
   views?: string;
-  /** mp4 vertical 9:16 en public/videos/ (720p, menos de 5 MB). */
+  /** mp4 vertical 9:16 en public/videos/ (720p, menos de 5 MB). Es el que se ve en grande y con sonido. */
   src?: string;
+  /** La versión para la tarjeta de la grilla: 432×768, 30 fps, sin audio, CRF 31 (~1–2 MB; la tarjeta
+   *  mide ~165 px de ancho en el celular). Se hace con ffmpeg:
+   *  `ffmpeg -i X.mp4 -an -vf "scale=432:768,fps=30" -c:v libx264 -preset slow -crf 31 -pix_fmt yuv420p -movflags +faststart X-grid.mp4`.
+   *  Sin preview, la tarjeta usa `src`. */
+  preview?: string;
   /** Portada .webp en public/videos/. */
   poster?: string;
   link?: string;
@@ -56,17 +62,19 @@ export const social = ([
 export const intro = {
   name: "Aleo",
   role: "Editor de video · San Juan",
-  photo: "/aleo.webp",
+  // 168 px (3 KB): se ve a 44 px en el celular y 56 en PC. El original de 600 px (aleo.webp) queda
+  // para la imagen para compartir (scripts/og.html).
+  photo: "/aleo-168.webp",
   paragraphs: [
     // Corta: el caso de las 222 mil visitas tiene su detalle en Resultados.
     "Edito Reels, TikToks y Shorts para marcas y creadores. Me mandás lo que grabaste y te lo devuelvo listo para publicar.",
-    "Trabajás directo conmigo, y el primer video es de prueba y gratis.",
+    "El primer video es gratis, para que veas cómo trabajo.",
   ],
   cta: "Escribime por WhatsApp",
   ctaWork: "Ver trabajos",
-  // La prueba en la primera pantalla (Hero.astro): "Trabajé con <clientes con video> · <primer
-  // número de Resultados> <proof>". Los clientes salen de `work`, no se escriben acá.
-  proof: "en el primer mes de dos cuentas nuevas",
+  // Debajo, la prueba (Hero.astro): "Trabajé con <clientes con video>"; los clientes salen de
+  // `work`, no se escriben acá. Sin el número de visitas (2026-11-30): solo, sin el caso, a
+  // algunos les puede parecer bajo; va en Resultados, con su contexto.
 };
 
 export const hero = {
@@ -84,6 +92,7 @@ export const work: WorkItem[] = [
     tags: ["Clientes", "Motion", "Subtítulos"],
     text: "Fitness: tier list con la comida animada en After Effects y subtítulos palabra por palabra.",
     src: "/videos/lean-tier-list-carbo.mp4",
+    preview: "/videos/lean-tier-list-carbo-grid.mp4",
     poster: "/videos/lean-tier-list-carbo.webp",
   },
   // Sra. Empanada (Río Cuarto) y ProteAr dieron el OK para mostrar su contenido (2026-11-29).
@@ -93,6 +102,7 @@ export const work: WorkItem[] = [
     tags: ["Clientes", "Subtítulos"],
     text: "Gastronomía: el equipo del local lee comentarios en cámara, con cada comentario en pantalla.",
     src: "/videos/sra-empanada-comentarios.mp4",
+    preview: "/videos/sra-empanada-comentarios-grid.mp4",
     poster: "/videos/sra-empanada-comentarios.webp",
   },
   {
@@ -101,6 +111,7 @@ export const work: WorkItem[] = [
     tags: ["Clientes", "Subtítulos"],
     text: "Gastronomía: humor actuado en el local, con subtítulos y cortes al ritmo del chiste.",
     src: "/videos/sra-empanada-sketch.mp4",
+    preview: "/videos/sra-empanada-sketch-grid.mp4",
     poster: "/videos/sra-empanada-sketch.webp",
   },
   {
@@ -109,6 +120,7 @@ export const work: WorkItem[] = [
     tags: ["Clientes", "Tipografía", "Subtítulos"],
     text: "Suplementos: el dueño habla a cámara en varias locaciones, con título de gancho e imágenes de apoyo.",
     src: "/videos/protear-vender-online.mp4",
+    preview: "/videos/protear-vender-online-grid.mp4",
     poster: "/videos/protear-vender-online.webp",
   },
   {
@@ -117,6 +129,7 @@ export const work: WorkItem[] = [
     tags: ["Clientes", "Motion"],
     text: "Gastronomía: reseñas reales de Google en pantalla, sobre planos de las empanadas.",
     src: "/videos/sra-empanada-resenas.mp4",
+    preview: "/videos/sra-empanada-resenas-grid.mp4",
     poster: "/videos/sra-empanada-resenas.webp",
   },
   {
@@ -125,6 +138,7 @@ export const work: WorkItem[] = [
     tags: ["Clientes", "Subtítulos"],
     text: "Suplementos: el producto a cámara, con un recorte de película para el remate.",
     src: "/videos/protear-sin-grasas.mp4",
+    preview: "/videos/protear-sin-grasas-grid.mp4",
     poster: "/videos/protear-sin-grasas.webp",
   },
 ];
@@ -216,23 +230,26 @@ export const beforeAfter: { title: string; before: WorkItem; after: WorkItem }[]
 export const process = [
   { title: "Me escribís", text: "Por WhatsApp me contás qué publicás y cuántos videos querés por mes." },
   { title: "Video de prueba", text: "Edito uno gratis con tu material, así ves cómo trabajo antes de decidir." },
-  { title: "Material por Drive", text: "Subís lo que grabaste a una carpeta compartida de Drive. Si el video es simple, lo tenés en horas." },
-  { title: "Cambios", text: "Si es un error mío, como una palabra mal escrita, lo corrijo siempre, sin contarlo como ronda." },
+  { title: "Material por Drive", text: "Subís lo que grabaste a una carpeta compartida de Drive." },
+  { title: "Cambios", text: "Si querés ajustar algo, me decís y lo cambio. Si es un error mío, como una palabra mal escrita, lo corrijo siempre." },
 ];
 
-// Qué incluye cada video. Desde el 2026-11-30 la web no muestra precios: se cotiza por WhatsApp
-// según la cantidad y lo que lleva cada video (la tabla de referencia sigue en docs/MARCA.md §9).
+// Qué incluye cada video: ícono (FeatureIcon.astro), nombre y una línea que dice qué gana el
+// cliente, no qué técnica uso. Desde el 2026-11-30 la web no muestra precios: se cotiza por
+// WhatsApp según la cantidad y lo que lleva cada video (la tabla de referencia sigue en
+// docs/MARCA.md §9).
 export const offer = {
   includes: [
-    "Cortes y ritmo",
-    "Gancho en los primeros segundos",
-    "Subtítulos",
-    "Animaciones y textos",
-    "Efectos de sonido",
-    "2 rondas de cambios",
-    "Entrega en 1 día",
-    "El primer video, de prueba y gratis",
-  ],
+    { icon: "scissors", title: "Cortes", text: "Quito silencios y repeticiones." },
+    { icon: "zap", title: "Gancho", text: "Los primeros segundos, para que no pasen de largo." },
+    { icon: "captions", title: "Subtítulos", text: "Palabra por palabra, sin errores de ortografía." },
+    { icon: "sparkles", title: "Animaciones", text: "Textos, íconos y gráficos." },
+    { icon: "music", title: "Sonido", text: "Efectos y música." },
+    // Sugerencias, no guiones escritos (2026-11-30: reemplaza a "2 rondas de cambios").
+    { icon: "lightbulb", title: "Ideas para grabar", text: "Miro tu nicho y te sugiero temas y ganchos." },
+    { icon: "clock", title: "Entrega en 1 día", text: "Si es simple, en horas." },
+    { icon: "gift", title: "Primer video gratis", text: "Para que veas cómo trabajo." },
+  ] as { icon: FeatureIconName; title: string; text: string }[],
 };
 
 export const contact = {

@@ -47,14 +47,28 @@ import VideoLightbox from "../components/VideoLightbox.astro";
       });
     } else if (!reduce && "IntersectionObserver" in window) {
       // Una franja angosta en el medio de la pantalla: el video que la cruza es el que se reproduce.
+      // La grilla del celular es escalonada (Work.astro): cuando dos videos tocan la franja a la
+      // vez, sigue el que ya estaba sonando; si no hay ninguno, arranca el más cercano al centro.
+      const inBand = new Set<HTMLVideoElement>();
       let current: HTMLVideoElement | null = null;
+      const nearest = () => {
+        let best: HTMLVideoElement | null = null;
+        let distance = Infinity;
+        for (const v of inBand) {
+          const r = v.getBoundingClientRect();
+          const d = Math.abs(r.top + r.height / 2 - innerHeight / 2);
+          if (d < distance) [best, distance] = [v, d];
+        }
+        return best;
+      };
       const io = new IntersectionObserver(
         (entries) => {
           for (const e of entries) {
             const v = e.target as HTMLVideoElement;
-            if (e.isIntersecting) current = v;
-            else if (current === v) current = null;
+            if (e.isIntersecting) inBand.add(v);
+            else inBand.delete(v);
           }
+          if (!current || !inBand.has(current)) current = nearest();
           playOnly(current);
         },
         { rootMargin: "-45% 0px -45% 0px" },

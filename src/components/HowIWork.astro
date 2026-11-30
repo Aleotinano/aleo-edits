@@ -1,5 +1,5 @@
 ---
-import Icon from "./Icon.astro";
+import FeatureIcon from "./FeatureIcon.astro";
 import { offer, process } from "../content/site";
 ---
 
@@ -16,13 +16,16 @@ import { offer, process } from "../content/site";
     ))}
   </ol>
 
+  <!-- Qué incluye: 8 ítems con ícono azul de línea, nombre y una línea (4 columnas en PC, 2 en
+       el celular). -->
   <div id="incluye" class="mt-14 scroll-mt-8">
     <h2 class="section-title">Qué incluye cada video</h2>
-    <ul class="mt-4 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
+    <ul class="mt-6 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-4 sm:gap-x-6">
       {offer.includes.map((item) => (
-        <li class="flex items-start gap-2.5">
-          <Icon name="check" class="mt-1 size-4 shrink-0 text-brand-600" />
-          <span>{item}</span>
+        <li>
+          <FeatureIcon name={item.icon} class="size-6 text-brand-600" />
+          <p class="mt-2.5 font-medium leading-snug">{item.title}</p>
+          <p class="mt-1 text-sm leading-snug text-ink-500 text-pretty">{item.text}</p>
         </li>
       ))}
     </ul>

@@ -5,9 +5,12 @@ import { results } from "../content/site";
 const metrics = results.metrics.filter((m) => m.value);
 
 // El gráfico del caso, con una pestaña por plataforma (arriba a la izquierda): TikTok en azul y
-// YouTube Shorts en rojo. Cada una muestra sus visitas por día desde que la cuenta empezó a tener
-// visitas (antes es todo 0 y no aporta). El área es un SVG estirado al ancho; las etiquetas (fechas,
-// escala, pico) son HTML, así tienen el mismo tamaño de letra en el celular y en PC.
+// YouTube Shorts en rojo. La pestaña elegida va adelante con su área y su pico; la otra red queda
+// de fondo, solo la línea y tenue, para comparar. Las dos comparten ejes (fechas y escala), desde
+// el primer día con visitas de cualquiera de las dos. Cada línea arranca el día que su cuenta
+// empezó a tener visitas. El área es un SVG estirado al ancho; las etiquetas (fechas, escala, pico)
+// son HTML, así tienen el mismo tamaño de letra en el celular y en PC. La escala va a la izquierda
+// (2026-11-30: a la derecha se pisaba con el pico de YouTube); el lado del pico lo decide el script.
 const { start, series } = results.chart;
 const COLORS = ["var(--color-brand-500)", "var(--color-youtube)"];
 const date = (i: number) => {
@@ -17,30 +20,37 @@ const date = (i: number) => {
 };
 const k = (v: number) => `${Math.round(v / 1000)} mil`;
 
-const panels = series.map((s, n) => {
-  const from = Math.max(0, s.views.findIndex((v) => v >= 100));
-  const vals = s.views.slice(from);
-  const last = vals.length - 1;
-  const max = Math.max(...vals);
-  const top = Math.ceil(max / 10000) * 10000;
-  const pts = vals.map((v, i) => [(i / last) * 1000, 100 - (v / top) * 100] as const);
-  const line = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(2)}`).join("");
-  const peak = vals.indexOf(max);
-  // Una fecha por semana; si la serie es corta, cada 3 días.
-  const step = last > 20 ? 7 : 3;
-  const ticks = Array.from({ length: last + 1 }, (_, i) => i).filter((i) => i % step === 0);
+const days = series[0].views.length;
+const starts = series.map((s) => Math.max(0, s.views.findIndex((v) => v >= 100)));
+const from = Math.min(...starts);
+const last = days - 1 - from;
+const top = Math.ceil(Math.max(...series.flatMap((s) => s.views.slice(from))) / 10000) * 10000;
+const xAt = (i: number) => ((i - from) / last) * 1000;
+const yAt = (v: number) => 100 - (v / top) * 100;
+
+const lines = series.map((s, n) => {
+  const idx = Array.from({ length: days - starts[n] }, (_, j) => starts[n] + j);
+  const line = idx.map((i, j) => `${j ? "L" : "M"}${xAt(i).toFixed(1)} ${yAt(s.views[i]).toFixed(2)}`).join("");
+  const peakAt = idx.reduce((best, i) => (s.views[i] > s.views[best] ? i : best), idx[0]);
   return {
     label: s.label,
     color: COLORS[n],
-    range: `${date(from)} – ${date(from + last)}`,
-    area: `${line}L1000 100L0 100Z`,
     line,
-    grid: [top / 2, top],
-    top,
-    peak: { left: (peak / last) * 100, bottom: (max / top) * 100, text: `${k(max)} el ${date(from + peak)}` },
-    ticks: ticks.map((i) => ({ left: (i / last) * 100, text: date(from + i) })),
+    area: `${line}L${xAt(days - 1).toFixed(1)} 100L${xAt(starts[n]).toFixed(1)} 100Z`,
+    range: `${date(starts[n])} – ${date(days - 1)}`,
+    peak: {
+      left: ((peakAt - from) / last) * 100,
+      bottom: (s.views[peakAt] / top) * 100,
+      text: `${k(s.views[peakAt])} el ${date(peakAt)}`,
+    },
   };
 });
+const grid = [top / 2, top];
+// Una fecha por semana desde el primer día.
+const ticks = Array.from({ length: last + 1 }, (_, j) => j)
+  .filter((j) => j % 7 === 0)
+  .map((j) => ({ left: (j / last) * 100, text: date(from + j) }));
+const panels = lines.map((l, n) => ({ ...l, others: lines.filter((_, m) => m !== n) }));
 ---
 
 {metrics.length > 0 && (
@@ -65,7 +75,7 @@ const panels = series.map((s, n) => {
               aria-controls={`res-panel-${i}`}
               aria-selected={i === 0 ? "true" : "false"}
               tabindex={i === 0 ? 0 : -1}
-              class="res-tab rounded-md border border-line-field px-3 py-1.5 text-sm font-medium text-ink-700 transition-colors hover:text-ink-950"
+              class="res-tab relative rounded-md border border-line-field px-3 py-1.5 text-sm before:absolute before:inset-x-0 before:-inset-y-1.5 font-medium text-ink-700 transition-colors hover:text-ink-950"
               style={`--c:${p.color}`}
               data-res-tab={i}
             >
@@ -78,27 +88,31 @@ const panels = series.map((s, n) => {
 
       {panels.map((p, i) => (
         <div id={`res-panel-${i}`} role="tabpanel" aria-labelledby={`res-tab-${i}`} hidden={i !== 0} class="mt-6" style={`--c:${p.color}`} data-res-panel={i}>
-          <div class="relative h-52 sm:h-64" role="img" aria-label={`Visitas por día en ${p.label}, del ${p.range}. Pico de ${p.peak.text}.`}>
-            {p.grid.map((g) => (
-              <div class="absolute inset-x-0 border-t border-line" style={`bottom:${(g / p.top) * 100}%`}>
-                <span class="absolute top-1 right-0 font-mono text-xs text-ink-500">{k(g)}</span>
+          <div class="relative h-52 sm:h-64" role="img" aria-label={`Visitas por día en ${p.label}, del ${p.range}. Pico de ${p.peak.text}. De fondo, ${p.others.map((o) => o.label).join(" y ")}.`} data-res-chart>
+            {grid.map((g) => (
+              <div class="absolute inset-x-0 border-t border-line" style={`bottom:${(g / top) * 100}%`}>
+                <span class="absolute top-1 left-0 font-mono text-xs text-ink-500">{k(g)}</span>
               </div>
             ))}
             <svg viewBox="0 0 1000 100" preserveAspectRatio="none" class="absolute inset-0 size-full overflow-visible" aria-hidden="true">
+              {p.others.map((o) => (
+                <path d={o.line} fill="none" stroke={o.color} stroke-opacity="0.3" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+              ))}
               <path d={p.area} fill="var(--c)" fill-opacity="0.14" />
               <path d={p.line} fill="none" stroke="var(--c)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
             </svg>
             <span class="absolute size-2.5 -translate-x-1/2 translate-y-1/2 rounded-full border-2 border-surface-900" style={`left:${p.peak.left}%;bottom:${p.peak.bottom}%;background:var(--c)`}></span>
             <span
               class="absolute font-mono text-sm whitespace-nowrap text-ink-950"
-              style={`left:${p.peak.left}%;bottom:${p.peak.bottom}%;transform:translate(${p.peak.left > 60 ? "calc(-100% - 10px)" : "10px"}, 50%)`}
+              style={`left:${p.peak.left}%;bottom:${p.peak.bottom}%;transform:${p.peak.left > 50 ? "translate(-50%, -10px)" : "translate(10px, 50%)"}`}
+              data-res-peak={p.peak.left}
             >
               {p.peak.text}
             </span>
             <div class="absolute inset-x-0 bottom-0 border-t border-line-strong"></div>
           </div>
           <div class="relative mt-2 h-5">
-            {p.ticks.map((t) => (
+            {ticks.map((t) => (
               <span
                 class="absolute font-mono text-xs whitespace-nowrap text-ink-500"
                 style={`left:${t.left}%;transform:translateX(${t.left === 0 ? "0" : t.left > 92 ? "-100%" : "-50%"})`}
@@ -134,6 +148,23 @@ const panels = series.map((s, n) => {
         tabs[next].focus();
       });
     });
+
+    // La etiqueta del pico va a la derecha del punto si entra; si no (un pico pasada la mitad en
+    // un celular angosto), arriba del punto, sin salirse del gráfico. Se mide al cargar, al cambiar
+    // el ancho y al abrir la pestaña (un panel oculto mide 0). Sin JS queda el lado que se calculó
+    // al armar la página.
+    const GAP = 10;
+    const place = (chart: HTMLElement) => {
+      const label = chart.querySelector<HTMLElement>("[data-res-peak]");
+      const width = chart.clientWidth;
+      if (!label || !width) return;
+      const x = (width * Number(label.dataset.resPeak)) / 100;
+      const w = label.offsetWidth;
+      label.style.transform =
+        x + GAP + w <= width ? `translate(${GAP}px, 50%)` : `translate(${Math.round(Math.min(Math.max(-x, -w / 2), width - x - w))}px, -${GAP}px)`;
+    };
+    const ro = new ResizeObserver((entries) => entries.forEach((e) => place(e.target as HTMLElement)));
+    root.querySelectorAll<HTMLElement>("[data-res-chart]").forEach((c) => ro.observe(c));
   });
 </script>
 
