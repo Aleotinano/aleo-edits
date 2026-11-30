@@ -1,94 +1,146 @@
 ---
 import { results } from "../content/site";
 
-// Solo los números reales: los que todavía están vacíos no se muestran, y sin ninguno la sección
-// no aparece.
+// Los números van en el texto del caso (results.details); metrics solo decide si la sección aparece.
 const metrics = results.metrics.filter((m) => m.value);
 
-// El gráfico del caso: visitas por día de cada plataforma, apiladas (TikTok abajo, YouTube Shorts
-// arriba). Se dibuja en el build (SVG estático, sin JS).
-const { start, note, series } = results.chart;
-const days = series[0].views.length;
-const total = Array.from({ length: days }, (_, i) => series.reduce((sum, s) => sum + (s.views[i] ?? 0), 0));
-const W = 1000;
-const H = 320;
-const PAD = { top: 24, right: 8, bottom: 32, left: 8 };
-const max = Math.max(...total);
-const top = Math.ceil(max / 10000) * 10000;
-const x = (i: number) => PAD.left + (i / (days - 1)) * (W - PAD.left - PAD.right);
-const y = (v: number) => PAD.top + (1 - v / top) * (H - PAD.top - PAD.bottom);
-const path = (vals: number[]) => vals.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("");
-
-// Cada capa va del acumulado de las de abajo al acumulado con ella.
-let below = Array<number>(days).fill(0);
-const layers = series.map((s) => {
-  const upper = below.map((b, i) => b + (s.views[i] ?? 0));
-  const back = [...below].reverse();
-  const d = `${path(upper)}${back.map((v, j) => `L${x(days - 1 - j).toFixed(1)} ${y(v).toFixed(1)}`).join("")}Z`;
-  below = upper;
-  return { label: s.label, d };
-});
-const line = path(total);
-const peak = total.indexOf(max);
-const LAYER_CLASS = ["fill-brand-500/70", "fill-surface-900/45"];
-const SWATCH_CLASS = ["bg-brand-500", "bg-surface-900/60"];
-
-const day = (i: number) => {
+// El gráfico del caso, con una pestaña por plataforma (arriba a la izquierda): TikTok en azul y
+// YouTube Shorts en rojo. Cada una muestra sus visitas por día desde que la cuenta empezó a tener
+// visitas (antes es todo 0 y no aporta). El área es un SVG estirado al ancho; las etiquetas (fechas,
+// escala, pico) son HTML, así tienen el mismo tamaño de letra en el celular y en PC.
+const { start, series } = results.chart;
+const COLORS = ["var(--color-brand-500)", "var(--color-youtube)"];
+const date = (i: number) => {
   const d = new Date(`${start}T12:00:00`);
   d.setDate(d.getDate() + i);
   return d.toLocaleDateString("es-AR", { day: "numeric", month: "short" }).replace(".", "");
 };
-// Una marca por semana en el eje.
-const ticks = Array.from({ length: days }, (_, i) => i).filter((i) => i % 7 === 0);
-const grid = [top / 2, top];
 const k = (v: number) => `${Math.round(v / 1000)} mil`;
+
+const panels = series.map((s, n) => {
+  const from = Math.max(0, s.views.findIndex((v) => v >= 100));
+  const vals = s.views.slice(from);
+  const last = vals.length - 1;
+  const max = Math.max(...vals);
+  const top = Math.ceil(max / 10000) * 10000;
+  const pts = vals.map((v, i) => [(i / last) * 1000, 100 - (v / top) * 100] as const);
+  const line = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(2)}`).join("");
+  const peak = vals.indexOf(max);
+  // Una fecha por semana; si la serie es corta, cada 3 días.
+  const step = last > 20 ? 7 : 3;
+  const ticks = Array.from({ length: last + 1 }, (_, i) => i).filter((i) => i % step === 0);
+  return {
+    label: s.label,
+    color: COLORS[n],
+    range: `${date(from)} – ${date(from + last)}`,
+    area: `${line}L1000 100L0 100Z`,
+    line,
+    grid: [top / 2, top],
+    top,
+    peak: { left: (peak / last) * 100, bottom: (max / top) * 100, text: `${k(max)} el ${date(from + peak)}` },
+    ticks: ticks.map((i) => ({ left: (i / last) * 100, text: date(from + i) })),
+  };
+});
 ---
 
 {metrics.length > 0 && (
-  <section id="resultados" class="scroll-mt-16 border-b border-line py-20">
-    <div class="container-page">
-      <p class="eyebrow">{results.eyebrow}</p>
-      <h2 class="section-title mt-3">{results.title}</h2>
-      <p class="section-lead">{results.lead}</p>
-
-      <figure class="mt-10 rounded-2xl bg-ink-950 p-4 text-surface-900 sm:p-8">
-        <figcaption class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 font-mono text-xs font-bold tracking-wide text-ink-300 uppercase">
-          <span>{note}</span>
-          <span class="flex flex-wrap items-center gap-x-4 gap-y-1">
-            {layers.map((l, i) => (
-              <span class="flex items-center gap-1.5"><i class:list={["inline-block size-2.5 rounded-sm", SWATCH_CLASS[i]]}></i>{l.label}</span>
-            ))}
-            <span>{day(0)} – {day(days - 1)}</span>
-          </span>
-        </figcaption>
-        <div class="mt-4 overflow-x-auto">
-          <svg viewBox={`0 0 ${W} ${H}`} class="h-auto w-full min-w-[520px]" role="img" aria-label={`Visitas por día en TikTok y YouTube Shorts: casi nada hasta fines de octubre, un pico de ${k(max)} el ${day(peak)} y después varios miles por día.`}>
-            {grid.map((g) => (
-              <g>
-                <line x1={PAD.left} x2={W - PAD.right} y1={y(g)} y2={y(g)} stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="4 6" />
-                <text x={W - PAD.right} y={y(g) - 6} text-anchor="end" class="fill-ink-300 font-mono text-[13px]">{k(g)}</text>
-              </g>
-            ))}
-            {layers.map((l, i) => <path d={l.d} class={LAYER_CLASS[i]} />)}
-            <path d={line} fill="none" class="stroke-brand-400" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
-            <line x1={x(peak)} x2={x(peak)} y1={y(max) - 4} y2={y(0)} stroke="currentColor" stroke-width="2" />
-            <path d={`M${x(peak) - 7} ${y(max) - 22}h14v8l-7 6l-7 -6z`} fill="currentColor" />
-            <text x={x(peak) + 14} y={y(max) + 6} class="fill-surface-900 font-mono text-[15px] font-bold">{k(max)} el {day(peak)}</text>
-            {ticks.map((i) => (
-              <text x={x(i)} y={H - 8} text-anchor={i === 0 ? "start" : "middle"} class="fill-ink-300 font-mono text-[13px]">{day(i)}</text>
-            ))}
-          </svg>
-        </div>
-      </figure>
-
-      <dl class="mt-6 grid grid-cols-2 border-t border-line lg:grid-cols-4">
-        {metrics.map((m, i) => (
-          <div class:list={["flex flex-col px-2 py-6 sm:px-6", i % 2 === 1 && "border-l border-line", i >= 2 && "border-t border-line lg:border-t-0", i === 2 && "lg:border-l"]}>
-            <dt class="order-2 mt-1 text-sm text-ink-700">{m.label}</dt>
-            <dd class="font-mono text-3xl font-bold sm:text-4xl">{m.value}</dd>
-          </div>
-        ))}
-      </dl>
+  <section id="resultados" class="container-page scroll-mt-8 py-12 sm:py-16" data-results>
+    <h2 class="section-title">Resultados</h2>
+    <p class="section-lead text-xl font-medium">{results.title}.</p>
+    <div class="mt-4 space-y-3 text-lg leading-relaxed text-ink-700 text-pretty">
+      <p>{results.intro}</p>
+      {results.details.map((d) => (
+        <p><strong class="font-medium text-ink-950">{d.label}:</strong> {d.text}</p>
+      ))}
     </div>
+
+    <figure class="mt-10">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex gap-1.5" role="tablist" aria-label="Plataforma">
+          {panels.map((p, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`res-tab-${i}`}
+              aria-controls={`res-panel-${i}`}
+              aria-selected={i === 0 ? "true" : "false"}
+              tabindex={i === 0 ? 0 : -1}
+              class="res-tab rounded-md border border-line-field px-3 py-1.5 text-sm font-medium text-ink-700 transition-colors hover:text-ink-950"
+              style={`--c:${p.color}`}
+              data-res-tab={i}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+        <p class="text-sm text-ink-500">Visitas por día</p>
+      </div>
+
+      {panels.map((p, i) => (
+        <div id={`res-panel-${i}`} role="tabpanel" aria-labelledby={`res-tab-${i}`} hidden={i !== 0} class="mt-6" style={`--c:${p.color}`} data-res-panel={i}>
+          <div class="relative h-52 sm:h-64" role="img" aria-label={`Visitas por día en ${p.label}, del ${p.range}. Pico de ${p.peak.text}.`}>
+            {p.grid.map((g) => (
+              <div class="absolute inset-x-0 border-t border-line" style={`bottom:${(g / p.top) * 100}%`}>
+                <span class="absolute top-1 right-0 font-mono text-xs text-ink-500">{k(g)}</span>
+              </div>
+            ))}
+            <svg viewBox="0 0 1000 100" preserveAspectRatio="none" class="absolute inset-0 size-full overflow-visible" aria-hidden="true">
+              <path d={p.area} fill="var(--c)" fill-opacity="0.14" />
+              <path d={p.line} fill="none" stroke="var(--c)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+            </svg>
+            <span class="absolute size-2.5 -translate-x-1/2 translate-y-1/2 rounded-full border-2 border-surface-900" style={`left:${p.peak.left}%;bottom:${p.peak.bottom}%;background:var(--c)`}></span>
+            <span
+              class="absolute font-mono text-sm whitespace-nowrap text-ink-950"
+              style={`left:${p.peak.left}%;bottom:${p.peak.bottom}%;transform:translate(${p.peak.left > 60 ? "calc(-100% - 10px)" : "10px"}, 50%)`}
+            >
+              {p.peak.text}
+            </span>
+            <div class="absolute inset-x-0 bottom-0 border-t border-line-strong"></div>
+          </div>
+          <div class="relative mt-2 h-5">
+            {p.ticks.map((t) => (
+              <span
+                class="absolute font-mono text-xs whitespace-nowrap text-ink-500"
+                style={`left:${t.left}%;transform:translateX(${t.left === 0 ? "0" : t.left > 92 ? "-100%" : "-50%"})`}
+              >
+                {t.text}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </figure>
   </section>
 )}
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-results]").forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-res-tab]")];
+    const panels = [...root.querySelectorAll<HTMLElement>("[data-res-panel]")];
+    const select = (i: number) => {
+      tabs.forEach((t, j) => {
+        t.setAttribute("aria-selected", String(i === j));
+        t.tabIndex = i === j ? 0 : -1;
+      });
+      panels.forEach((p, j) => (p.hidden = i !== j));
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(i));
+      t.addEventListener("keydown", (e) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!step) return;
+        const next = (i + step + tabs.length) % tabs.length;
+        select(next);
+        tabs[next].focus();
+      });
+    });
+  });
+</script>
+
+<style>
+  .res-tab[aria-selected="true"] {
+    border-color: var(--c);
+    background: var(--c);
+    color: #fff;
+  }
+</style>

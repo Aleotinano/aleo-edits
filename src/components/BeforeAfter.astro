@@ -4,10 +4,9 @@ import { beforeAfter } from "../content/site";
 ---
 
 {beforeAfter.length > 0 && (
-  <section id="antes-y-despues" class="border-b border-line py-20">
+  <section id="antes-y-despues" class="py-12 sm:py-16">
     <div class="container-page">
-      <p class="eyebrow">Antes y después</p>
-      <h2 class="section-title mt-2">Del crudo al video publicado</h2>
+      <h2 class="section-title">Antes y después</h2>
       <p class="section-lead">A la izquierda, lo que me mandaron. A la derecha, lo que salió.</p>
       <div class="mt-10 grid gap-8 md:grid-cols-2">
         {beforeAfter.map((pair, i) => (
@@ -19,7 +18,7 @@ import { beforeAfter } from "../content/site";
                 <VideoCard item={pair.before} tone={i} />
               </div>
               <div>
-                <p class="mb-2 text-sm font-medium text-brand-600">Después</p>
+                <p class="mb-2 text-sm font-medium">Después</p>
                 <VideoCard item={pair.after} tone={i + 1} />
               </div>
             </div>

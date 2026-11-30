@@ -13,11 +13,12 @@ interface Props {
 }
 const { item, tone = 0, class: className = "", still = false, missing = false } = Astro.props;
 const label = item.client ? `${item.title}, ${item.client}` : item.title;
-// Sin video todavía: una tarjeta neutra con el título, en grises que se alternan.
+// Sin video todavía: una tarjeta neutra, en grises que se alternan. El título y el cliente van
+// debajo de la tarjeta (Work.astro), no encima del video.
 const placeholder = ["bg-surface-600", "bg-surface-500", "bg-surface-700"][tone % 3];
 ---
 
-<figure class:list={["group relative aspect-[9/16] overflow-hidden rounded-xl", className]}>
+<figure class:list={["group relative aspect-[9/16] overflow-hidden rounded-lg", className]}>
   {
     item.src && !(still && item.poster) ? (
       <video
@@ -48,28 +49,19 @@ const placeholder = ["bg-surface-600", "bg-surface-500", "bg-surface-700"][tone 
     )
   }
   {missing && (
-    <span class="absolute top-2 left-2 rounded-full border-2 border-ink-950 bg-brand-500 px-2 py-0.5 font-mono text-[10px] font-bold text-white uppercase">Falta el video</span>
+    <span class="absolute top-2 left-2 rounded-sm bg-surface-900 px-1.5 py-0.5 text-xs text-ink-700">Falta el video</span>
   )}
-  <figcaption class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent p-3 pt-10 text-left text-white">
-    <p class="text-xs font-medium leading-tight sm:text-sm">{item.title}</p>
-    {(item.client || item.views) && (
-      <p class="mt-0.5 flex items-center justify-between gap-2 text-xs text-white/75">
-        <span>{item.client}</span>
-        {item.views && <span>{item.views} vistas</span>}
-      </p>
-    )}
-  </figcaption>
   {
     // Con video, la tarjeta entera lo abre en grande y con sonido (VideoLightbox). Gana sobre el
     // link a la red: nunca dos controles encimados.
     item.src ? (
       <>
-        <span class="pointer-events-none absolute top-2 right-2 flex size-7 items-center justify-center rounded-full bg-black/50 text-white transition-transform group-hover:scale-110">
+        <span class="pointer-events-none absolute top-2 right-2 flex size-7 items-center justify-center rounded-full bg-black/40 text-white transition-transform group-hover:scale-110">
           <Icon name="speaker" class="size-3.5" />
         </span>
         <button
           type="button"
-          class="absolute inset-0 cursor-pointer rounded-xl focus-visible:outline-white focus-visible:-outline-offset-4"
+          class="absolute inset-0 cursor-pointer rounded-lg focus-visible:outline-white focus-visible:-outline-offset-4"
           aria-label={`Ver «${label}» con sonido`}
           data-lightbox-src={item.src}
           data-lightbox-poster={item.poster}

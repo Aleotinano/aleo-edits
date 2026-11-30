@@ -1,0 +1,14 @@
+---
+// Los logos oficiales de cada red (simple-icons), en el color del texto: la página es minimal y
+// tres logos de colores le sacarían el foco. Siempre decorativos: el nombre accesible lo da el link.
+import { siInstagram, siTiktok, siYoutube } from "simple-icons";
+
+const ICONS = { Instagram: siInstagram, TikTok: siTiktok, YouTube: siYoutube } as const;
+interface Props {
+  name: keyof typeof ICONS;
+  class?: string;
+}
+const { name, class: className = "size-5" } = Astro.props;
+---
+
+<svg viewBox="0 0 24 24" class:list={["shrink-0 fill-current", className]} aria-hidden="true"><path d={ICONS[name].path} /></svg>

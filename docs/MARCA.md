@@ -1,7 +1,7 @@
 # Aleo Edits — manual de marca
 
 Marca personal de Aleo, editor de video corto. Definida el 2026-11-26, cuando dejó la agencia
-(Bruto Studio). Este archivo es la fuente: la web (`src/styles/global.css`, `src/components/Logo.astro`,
+(Bruto Studio). Este archivo es la fuente: la web (`src/styles/global.css`, `public/favicon.svg`,
 `src/content/site.ts`), los posts, las historias y los videos salen de acá.
 
 Estado de cada parte: **decidido** · **propuesta** (armada, falta que Aleo la confirme) · **a decidir**.
@@ -22,6 +22,10 @@ Estado de cada parte: **decidido** · **propuesta** (armada, falta que Aleo la c
   3. **Edición + programación:** automatizo lo repetitivo para que el tiempo vaya a la calidad y al
      motion.
   4. **Trato directo:** el que te responde es el que edita tu video.
+- **Otros servicios — a decidir (v2, después de publicar la web; 2026-11-29):** una sección chica
+  antes de Contacto, sin entrada en el menú y sin precio («se cotiza aparte»), con un WhatsApp con
+  mensaje propio. Servicios: páginas web, apps a medida y tiendas online, con link al portfolio de
+  desarrollador web y al currículum. La v1 sale solo con edición, para que la web diga una sola cosa.
 
 ## 2. Voz — decidido
 
@@ -34,7 +38,7 @@ Estado de cada parte: **decidido** · **propuesta** (armada, falta que Aleo la c
 - Ejemplos: "Edito Reels, TikToks y Shorts para marcas y creadores." · "El primer video es de prueba." ·
   "Escribime."
 
-**Bio** (nombre "Aleo | Editor de video"; **sin precio**: el precio va solo en la web).
+**Bio** (nombre "Aleo | Editor de video"; **sin precio**: el precio va solo en la propuesta por WhatsApp).
 
 Instagram y YouTube:
 
@@ -133,10 +137,14 @@ Instagram). Los efectos de sonido quedan para los videos editados.
   errores míos (una palabra mal escrita) se corrigen siempre, sin contar → "¿Arrancamos con el de
   prueba?" + sticker de WhatsApp. Portada del destacado: círculo tinta con ícono de valija.
 - **Precios:** no va como destacado (en pesos se desactualiza rápido y en Instagram conviene que te
-  escriban). El precio va **solo en la web** (y en la propuesta por WhatsApp), ni en
-  la bio ni en historias.
+  escriban). El precio va **solo en la propuesta por WhatsApp**: ni en la web, ni en la bio, ni en
+  historias.
 
-## 9. Precios — decidido (2026-11-27)
+## 9. Precios — decidido (2026-11-27; fuera de la web desde el 2026-11-30)
+
+**La web no muestra precios** (2026-11-30): muestra qué incluye cada video y un link a WhatsApp
+para pedir la propuesta. El precio se negocia por WhatsApp según cuántos videos y qué llevan. Esta
+tabla queda como referencia para armar esas propuestas.
 
 En pesos argentinos, con el estimado en dólares al lado (dólar de referencia: ~$1.600, el de USDT).
 
@@ -145,11 +153,14 @@ En pesos argentinos, con el estimado en dólares al lado (dólar de referencia: 
 | Video suelto, o menos de 20 | $24.000 (≈ USD 15) | — |
 | Tanda de 20 | $20.000 (≈ USD 12,5) | $400.000 |
 | Tanda de 30 | $18.000 (≈ USD 11,25) | $540.000 |
+| Personalizado | A cotizar | — |
 
 - Incluye: cortes, gancho, subtítulos, animaciones, efectos de sonido, 2 rondas de cambios, entrega
   en 1 día. El primer video es de prueba y gratis.
-- Se cotiza aparte, pactado con el cliente: videos solo de motion graphics o pedidos fuera de lo
-  incluido. Volúmenes de más de 30 (multicuenta), caso por caso.
+- **Personalizado** (2026-11-30): para videos más simples o más complejos que lo incluido (por
+  ejemplo, solo motion graphics). En la web dice «A cotizar» con un link a WhatsApp («Contame el
+  caso»). Volúmenes de más de 30 (multicuenta), también por acá, caso por caso.
+- El 2026-11-30 se pensó bajar a $20.000 / $18.000 / $16.000 y se descartó: quedan estos.
 - Referencia del mercado (2026): Workana Latam USD 10–45 por video; un editor de 2 h 30 por video
   en la tanda de 30 queda en ~$7.200 la hora. Es precio de entrada: lo primero a subir con la agenda
   llena.

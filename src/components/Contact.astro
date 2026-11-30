@@ -1,18 +1,27 @@
 ---
 import Icon from "./Icon.astro";
-import { contact } from "../content/site";
+import SocialIcon from "./SocialIcon.astro";
+import { contact, social } from "../content/site";
 import { whatsappUrl } from "../lib/whatsapp";
 ---
 
-<!-- Cierre: el mismo y único llamado a la acción de toda la página. -->
-<section id="contacto" class="py-20">
-  <div class="container-page">
-    <div class="rounded-2xl bg-ink-950 px-6 py-14 text-center text-surface-900 sm:px-12">
-      <h2 class="section-title">{contact.title}</h2>
-      <p class="mx-auto mt-4 max-w-xl text-ink-300">{contact.lead}</p>
-      <a href={whatsappUrl()} class="btn-primary mt-8 px-6 py-3.5" target="_blank" rel="noopener">
-        <Icon name="whatsapp" /> Escribime por WhatsApp
-      </a>
-    </div>
-  </div>
+<!-- Cierre: el botón de WhatsApp y, como segunda opción para el que todavía no escribe, las redes
+     con su usuario (en el encabezado van solo los íconos; acá no se repiten a la vista). -->
+<section id="contacto" class="container-page scroll-mt-8 py-12 sm:py-16">
+  <h2 class="text-lg font-medium sm:text-xl">{contact.title}</h2>
+  <p class="mt-2 text-ink-700 text-pretty">{contact.lead}</p>
+  <a href={whatsappUrl()} class="btn-primary mt-6" target="_blank" rel="noopener"><Icon name="whatsapp" class="size-5" /> Escribime por WhatsApp</a>
+  {social.length > 0 && (
+    <>
+      <p class="mt-10 text-ink-500">O mirá lo que subo:</p>
+      <nav aria-label="Redes" class="mt-3 flex flex-wrap gap-x-6 gap-y-3">
+        {social.map((s) => (
+          <a href={s.href} target="_blank" rel="noopener" class="group inline-flex items-center gap-2 text-ink-950" aria-label={`${s.label}, ${s.handle}`}>
+            <SocialIcon name={s.label} class="size-5 transition-colors group-hover:text-brand-600" />
+            <span class="underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-brand-500">{s.handle}</span>
+          </a>
+        ))}
+      </nav>
+    </>
+  )}
 </section>

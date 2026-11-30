@@ -1,49 +1,46 @@
 ---
 import Icon from "./Icon.astro";
-import Logo from "./Logo.astro";
-import { nav } from "../content/site";
+import SocialIcon from "./SocialIcon.astro";
+import { intro, social } from "../content/site";
 import { whatsappUrl } from "../lib/whatsapp";
+
+// Diseño D (docs/WEB_DISENO.md): la foto chica y el nombre a la izquierda; a la derecha, los íconos
+// de las redes y el botón «Escribime» (sin links a secciones, sin logo grande, sin menú).
+// En el celular: el encabezado queda fijo arriba (la página mide ~7 pantallas y así el botón de
+// WhatsApp está siempre a mano), más bajo, sin los íconos (las redes están en el cierre) y el
+// subtítulo pierde el lugar («· San Juan»). Al scrollear aparece una línea fina abajo. En PC no es fijo.
+const [role, ...place] = intro.role.split(" · ");
 ---
 
-<header class="sticky top-0 z-40 border-b border-line bg-surface-900/85 backdrop-blur">
-  <div class="container-page flex h-16 items-center justify-between gap-4">
-    <a href="#" class="shrink-0" aria-label="Aleo.edits, inicio"><Logo /></a>
-
-    <nav aria-label="Secciones" class="hidden lg:block">
-      <ul class="flex items-center gap-1 text-sm text-ink-700">
-        {nav.map((item) => (
-          <li><a href={item.href} class="rounded-md px-3 py-2 whitespace-nowrap hover:bg-hover hover:text-ink-950">{item.label}</a></li>
-        ))}
-      </ul>
-    </nav>
-
-    <div class="flex items-center gap-2">
-      <a href={whatsappUrl()} class="btn-primary hidden py-2 sm:inline-flex" target="_blank" rel="noopener">
-        <Icon name="whatsapp" /> Escribime
+<header class="sticky top-0 z-30 border-b border-transparent bg-surface-900 transition-colors data-[scrolled]:border-line sm:static sm:border-0" data-header>
+  <div class="container-page flex items-center justify-between gap-2 py-3 sm:pt-12 sm:pb-4">
+  <a href="#" class="flex min-w-0 items-center gap-2.5 sm:gap-3" aria-label={`${intro.name}, inicio`}>
+    {intro.photo ? (
+      <img src={intro.photo} alt="" width="56" height="56" class="size-11 shrink-0 rounded-full bg-brand-500 object-cover sm:size-14" />
+    ) : (
+      <span class="flex size-11 shrink-0 sm:size-14 items-center justify-center rounded-full bg-brand-500 font-medium text-white" aria-hidden="true">{intro.name[0]}</span>
+    )}
+    <span class="min-w-0 leading-tight">
+      <span class="block text-lg font-medium sm:text-xl">{intro.name}</span>
+      <span class="block truncate text-sm text-ink-500 sm:text-base">{role}{place.length > 0 && <span class="hidden sm:inline"> · {place.join(" · ")}</span>}</span>
+    </span>
+  </a>
+  <nav aria-label="Redes y contacto" class="flex shrink-0 items-center gap-3 sm:gap-5">
+    {social.map((s) => (
+      <a href={s.href} target="_blank" rel="noopener" class="hidden text-ink-950 transition-colors hover:text-brand-600 sm:block" aria-label={`${s.label}, ${s.handle}`}>
+        <SocialIcon name={s.label} class="size-5" />
       </a>
-      <details class="group relative lg:hidden">
-        <summary class="flex size-10 cursor-pointer list-none items-center justify-center rounded-md hover:bg-hover [&::-webkit-details-marker]:hidden" aria-label="Abrir menú">
-          <Icon name="menu" class="size-5 group-open:hidden" />
-          <Icon name="x" class="hidden size-5 group-open:block" />
-        </summary>
-        <nav aria-label="Secciones" class="absolute right-0 mt-2 w-56 rounded-lg border border-line-strong bg-surface-800 p-2 shadow-lg">
-          <ul class="text-sm">
-            {nav.map((item) => (
-              <li><a href={item.href} data-close-menu class="block rounded-md px-3 py-2.5 hover:bg-hover">{item.label}</a></li>
-            ))}
-            <li class="mt-1 border-t border-line pt-2">
-              <a href={whatsappUrl()} class="btn-primary w-full" target="_blank" rel="noopener"><Icon name="whatsapp" /> Escribime</a>
-            </li>
-          </ul>
-        </nav>
-      </details>
-    </div>
+    ))}
+    <a href={whatsappUrl()} target="_blank" rel="noopener" class="btn-primary gap-2 px-4 py-2"><Icon name="whatsapp" class="size-5" /> Escribime</a>
+  </nav>
   </div>
 </header>
 
 <script>
-  // Cerrar el menú mobile al elegir una sección.
-  document.querySelectorAll<HTMLAnchorElement>("[data-close-menu]").forEach((link) =>
-    link.addEventListener("click", () => link.closest("details")?.removeAttribute("open")),
-  );
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  if (header) {
+    const sync = () => header.toggleAttribute("data-scrolled", scrollY > 8);
+    addEventListener("scroll", sync, { passive: true });
+    sync();
+  }
 </script>
