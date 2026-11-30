@@ -33,7 +33,7 @@ const [role, ...place] = intro.role.split(" · ");
         <SocialIcon name={s.label} class="size-5" />
       </a>
     ))}
-    <a href={whatsappUrl()} target="_blank" rel="noopener" class="btn-primary gap-2 px-3 transition-[opacity,visibility,background-color] max-sm:data-[hidden]:invisible max-sm:data-[hidden]:opacity-0 sm:px-4" data-header-cta><Icon name="whatsapp" class="size-5" /> Escribime</a>
+    <a href={whatsappUrl()} target="_blank" rel="noopener" class="btn-primary gap-2 px-3 sm:px-4"><Icon name="whatsapp" class="size-5" /> Escribime</a>
   </nav>
   </div>
 </header>
@@ -45,18 +45,6 @@ const [role, ...place] = intro.role.split(" · ");
     addEventListener("scroll", sync, { passive: true });
     sync();
   }
-
-  // En el celular, el «Escribime» del encabezado se esconde mientras se ve otro botón de WhatsApp
-  // (el de la intro o el del cierre), así nunca hay dos iguales a la vista (2026-11-30). Se esconde
-  // con opacidad, sin mover nada. En PC el encabezado no es fijo y la regla de CSS no aplica.
-  const cta = document.querySelector<HTMLElement>("[data-header-cta]");
-  const others = document.querySelectorAll<HTMLElement>("[data-cta]");
-  if (cta && others.length > 0 && "IntersectionObserver" in window) {
-    const seen = new Set<Element>();
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
-      cta.toggleAttribute("data-hidden", seen.size > 0);
-    });
-    others.forEach((el) => io.observe(el));
-  }
+  // El «Escribime» queda siempre a la vista. Se probó esconderlo mientras se ve otro botón de
+  // WhatsApp (2026-11-30), pero el encabezado sin botón al cargar parecía un error.
 </script>

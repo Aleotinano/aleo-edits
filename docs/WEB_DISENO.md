@@ -37,10 +37,10 @@ tono de carta, poco color; el trabajo habla.
 1. **Encabezado:** foto + «Aleo» + «Editor de video · San Juan»; a la derecha, los íconos de
    Instagram, TikTok y YouTube y el botón «Escribime». En el celular queda **fijo arriba** (la
    página mide ~7 pantallas), sin los íconos y con el subtítulo «Editor de video»; al scrollear
-   aparece una línea fina abajo. En PC no es fijo. En el celular el «Escribime» se esconde
-   (opacidad, sin mover nada) mientras se ve el botón de la intro o el del cierre, así nunca hay
-   dos iguales a la vista; mide 44 px de alto y con menos aire a los costados, para que a 320 px
-   entre «Editor de video» entero (2026-11-30).
+   aparece una línea fina abajo. En PC no es fijo. El «Escribime» está siempre a la vista
+   (se probó esconderlo mientras se veía otro botón de WhatsApp, pero el encabezado sin botón al
+   cargar parecía un error); mide 44 px de alto y en el celular lleva menos aire a los costados,
+   para que a 320 px entre «Editor de video» entero (2026-11-30).
 2. **Intro (2 párrafos):** qué hago y para quién, trabajo directo y primer video gratis; el botón
    «Escribime por WhatsApp» y «Ver trabajos». Debajo, la prueba: «Trabajé con <clientes con video>»
    (salen de `work`). Sin el número de visitas (2026-11-30): solo y sin el caso, a algunos les puede
